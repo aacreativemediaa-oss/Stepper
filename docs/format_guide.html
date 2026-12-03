@@ -33,24 +33,24 @@
   .box.tip { border-color: #8bb300; background: #f8ffe5; }
   .k { font-family: "Mont"; font-weight: 900; font-size: 8.5pt; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
   code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f2f5; padding: 0 3pt; border-radius: 3pt; }
-  pre { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9pt; background: #f6f6f8; border: 1px solid var(--line); border-radius: 6pt; padding: 8pt 10pt; white-space: pre-wrap; margin: 6pt 0; page-break-inside: avoid; }
+  pre { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8pt; line-height: 1.3; background: #f6f6f8; border: 1px solid var(--line); border-radius: 6pt; padding: 8pt 10pt; white-space: pre-wrap; margin: 6pt 0; page-break-inside: avoid; }
   .swatch { display: inline-block; width: 11pt; height: 11pt; border: 1px solid #000; vertical-align: -2pt; margin-right: 4pt; }
   .two { display: flex; gap: 12pt; } .two > div { flex: 1; }
   .page { page-break-before: always; }
   .pill { display: inline-block; font-family: "Mont"; font-weight: 900; font-size: 8pt; padding: 1pt 7pt; border-radius: 99pt; border: 1px solid #000; }
-  .footer { margin-top: 16pt; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6pt; }
+  .footer { margin-top: 6pt; break-before: avoid; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6pt; }
 </style>
 </head>
 <body>
 
 <div class="cover">
-  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 19</div>
+  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 23</div>
   <h1>FORMAT EDIT VIDEO<br>V-STEPPER</h1>
-  <div class="sub">Format lengkap untuk menghasilkan video iklan V-Stepper dengan Hyperframes — untuk video <b>ada voiceover (VO)</b> dan <b>tanpa voiceover</b>.</div>
+  <div class="sub">Format lengkap untuk menghasilkan video iklan V-Stepper dengan Hyperframes — untuk video <b>ada voiceover (VO)</b>, <b>tanpa voiceover</b>, dan <b>video siap (overlay sahaja)</b>.</div>
   <div class="bar"></div>
 </div>
 
-<h2>1. Spesifikasi output (semua video)</h2>
+<h2>1. Spesifikasi output (Format A &amp; B)</h2>
 <table>
   <tr><th style="width:32%">Perkara</th><th>Format</th></tr>
   <tr><td>Resolusi</td><td><b>1080 × 1920</b> (menegak 9:16)</td></tr>
@@ -60,13 +60,14 @@
   <tr><td>Alat</td><td>Hyperframes (HTML + GSAP → MP4)</td></tr>
   <tr><td>Bilangan klip</td><td><b>Maksimum 10 klip</b>. Intro satu shot sahaja (jangan tukar laju).</td></tr>
 </table>
+<div class="box tip"><b>Format C (video siap, overlay sahaja)</b> ada spesifikasi output sendiri — kualiti asal, tanpa had 70MB, hantar link GitHub. Lihat bahagian 9.</div>
 
 <h2>2. Saiz tulisan</h2>
 <table>
   <tr><th style="width:42%">Tulisan</th><th style="width:16%">Saiz</th><th>Nota</th></tr>
   <tr><td>Headline (hook)</td><td><b>100px</b></td><td>Tulisan paling besar dalam video</td></tr>
   <tr><td>Sub-headline / pelekat save</td><td><b>47px</b></td><td>Atas blok berwarna (pink/hijau)</td></tr>
-  <tr><td>Caption / subtitle (video ada VO)</td><td><b>40px</b></td><td>Stroke hitam ~3–4px · kedudukan <b>y = 1450px</b></td></tr>
+  <tr><td>Caption / subtitle (video ada VO)</td><td><b>40px</b></td><td>Stroke hitam ~3–4px · kedudukan <b>y = 1450px</b> (atas baris caption)</td></tr>
   <tr><td>Nombor heart rate</td><td><b>64px</b></td><td></td></tr>
   <tr><td>Chip, nama warna, label zon</td><td><b>19px</b></td><td></td></tr>
   <tr><td>Kad CTA, nombor statistik (100KG+), kalendar "2027"</td><td><b>≤100px</b></td><td>Tidak boleh lebih headline</td></tr>
@@ -186,7 +187,47 @@
 </table>
 
 <div class="page"></div>
-<h2>9. Data, fakta &amp; angka</h2>
+<h2 style="background:#ffd400;color:#000">9. Format C — Video SIAP: overlay sahaja</h2>
+<p>Untuk video yang <b>dah siap dipotong dan ada VO</b> (fail .MOV/.MP4 dari Drive). Hanya tambah: <b>headline hook, pills, motion graphics, sound effect</b>. Tiada caption, tiada potongan baru.</p>
+<h3>Spesifikasi output</h3>
+<table>
+  <tr><th style="width:32%">Perkara</th><th>Format</th></tr>
+  <tr><td>Video asal</td><td><b>Tidak diubah</b> — potongan, warna &amp; tempoh kekal. Tiada zoom, vignette, kilatan, bar progres.</td></tr>
+  <tr><td>Audio asal</td><td><b>Tidak diubah</b> — volume 100% (disemak: korelasi ≥0.99, beza paras &lt;0.1 dB).</td></tr>
+  <tr><td>Kualiti</td><td><b>Kekalkan kualiti asal</b>: sumber HEVC → H.264 CRF 14 (~22–25 Mbps). <b>Tiada had 70MB</b> (biasanya 115–145MB). Disemak SSIM ≈0.98 berbanding sumber.</td></tr>
+  <tr><td>Resolusi / fps</td><td>1080×1920, <b>60fps</b>. Kalau sumber 30fps, tetap render 60fps (frame asal diulang; grafik lebih licin) — atau 30fps jika diminta.</td></tr>
+  <tr><td>Penghantaran</td><td><b>Link GitHub</b> untuk muat turun: video disimpan dengan Git LFS dalam folder <span class="mono">final/</span> (repo public). Link terus: <span class="mono">media.githubusercontent.com/media/…/final/&lt;fail&gt;.mp4</span></td></tr>
+</table>
+<h3>Saiz tulisan (Format C)</h3>
+<table>
+  <tr><th style="width:42%">Tulisan</th><th style="width:16%">Saiz</th><th>Nota</th></tr>
+  <tr><td>Headline hook</td><td><b>75px</b></td><td>2 baris, baris 1 hijau neon, baris 2 putih; stroke hitam 6px</td></tr>
+  <tr><td>Sub-headline</td><td><b>40px</b></td><td>Atas blok pink condong; muncul bila VO sebut ayat tu</td></tr>
+  <tr><td>Pills</td><td><b>35px</b></td><td>Montserrat Black, ikon 40px, garis hitam 4px</td></tr>
+  <tr><td>Chip atas headline</td><td>30px</td><td>Cth. "TAHUN 2027 NI!", "RAYA PUN NAK DEKAT!"</td></tr>
+</table>
+<h3>Susun atur &amp; isi</h3>
+<ul>
+  <li><b>Hook</b> (0–5/6s, sehingga potongan pertama): chip + headline 2 baris + sub-headline. Diambil daripada ayat pembukaan VO.</li>
+  <li><b>Pills</b> (~15–17): muncul ikut masa ayat VO, di tengah atas (<b>y = 300px</b>); pill seterusnya bertindan di <b>380px</b> dan <b>460px</b> bila ayat bersambung. Hilang bila ayat seterusnya bermula.</li>
+  <li>Warna pill ikut makna: hijau = manfaat/✓, kuning = masa/harga/CTA, pink = kalori, merah = ✗ / rugi, putih = sokongan.</li>
+  <li><b>Motion graphics</b>: titisan peluh (bakar kalori / berpeluh), kilauan bintang (promo), anak panah kuning ke bawah (CTA beg kuning).</li>
+  <li><b>Sound effect</b>: pop setiap pill, impact pada hook, cha-ching pada promo, ding pada CTA — <b>jauh lebih perlahan daripada audio asal</b> (~24–26 dB di bawah).</li>
+  <li>Ejaan VO dibetulkan dalam pill: <b>gelebeh</b>, <b>beg kuning</b> (bukan bet/beli), <b>briskwalk</b>; jika VO sebut "jogging", pill ikut "jogging".</li>
+</ul>
+<h3>Aliran kerja</h3>
+<ol>
+  <li>Muat turun video dari Drive; semak resolusi, fps (30/60), tempoh, paras audio.</li>
+  <li>Transkrip VO (masa setiap perkataan) + kesan potongan babak.</li>
+  <li>Bina hook + pills + motion graphics + SFX.</li>
+  <li><b>Hantar contoh gambar (contact sheet) sebelum render</b> — tunggu "ok".</li>
+  <li>Render kualiti asal → semak audio asal, SFX, SSIM, frame setiap blok.</li>
+  <li>Naik ke GitHub (LFS, folder <span class="mono">final/</span>) → hantar link muat turun.</li>
+</ol>
+<div class="box warn"><b>Kuota Git LFS percuma ±1GB storan &amp; 1GB muat turun sebulan.</b> Setiap video ±120MB → padam video lama dari <span class="mono">final/</span> selepas dimuat turun. (GitHub Release tidak dibenarkan dalam sesi ini.)</div>
+
+<div class="page"></div>
+<h2>10. Data, fakta &amp; angka</h2>
 <ul>
   <li><b>Tiada nombor atau data palsu.</b> Angka hanya dari VO, brief, footage, atau sumber Internet yang disebut.</li>
   <li>Anggaran ditanda <b>"*Anggaran untuk X minit latihan"</b>.</li>
@@ -201,7 +242,7 @@
   <tr><td>Otot dilatih</td><td>Quadriceps, hamstring, glutes &amp; betis; core untuk imbangan; bahu &amp; lengan bila guna tali resistance (Well+Good, Chron, Women's Health, Peloton)</td></tr>
 </table>
 
-<h2>10. Senarai footage dalam folder</h2>
+<h2>11. Senarai footage dalam folder</h2>
 <table>
   <tr><th style="width:38%">Fail</th><th>Isi</th><th style="width:16%">Bunyi</th></tr>
   <tr><td class="mono">video_20260618_095634 / _095707</td><td>Dumbbell depan TV, kasut pink/hijau</td><td>−57 LUFS</td></tr>
@@ -220,18 +261,20 @@
   <tr><td class="mono">video_20260707_105124 / _105102</td><td>Dumbbell depan TV (knee sleeve)</td><td>−57 LUFS</td></tr>
 </table>
 
-<h2>11. Semakan sebelum hantar</h2>
+<h2>12. Semakan sebelum hantar</h2>
 <ul>
-  <li>☐ 1080×1920, 60fps, ≤70MB, tiada muzik latar</li>
+  <li>☐ 1080×1920, 60fps, tiada muzik latar; ≤70MB (A/B) atau kualiti asal (C)</li>
   <li>☐ (VO) Caption diluluskan; VO selari dengan asal (beza paras &lt;0.5 dB)</li>
-  <li>☐ Headline 100px, sub-headline 47px, caption 40px, <b>tiada tulisan &gt;100px</b></li>
+  <li>☐ A/B: headline 100px, sub-headline 47px, caption 40px di y=1450px, <b>tiada tulisan &gt;100px</b></li>
+  <li>☐ C: headline 75px, sub-headline 40px, pills 35px; video &amp; audio asal tak diubah; SFX jauh lebih perlahan</li>
+  <li>☐ C: contoh gambar dihantar &amp; diluluskan sebelum render; link GitHub disemak boleh dimuat turun</li>
   <li>☐ Tiada tulisan terkeluar dari skrin / bertindih dengan grafik lain</li>
   <li>☐ Frame akhir <b>setiap blok grafik</b> disemak — terutama <b>CTA</b></li>
   <li>☐ Angka anggaran ditanda "*Anggaran"; fakta Internet ada sumber</li>
   <li>☐ Teks tambahan (bukan dari brief) disenaraikan kepada pengguna</li>
 </ul>
 
-<h2>12. Templat brief (salin &amp; isi)</h2>
+<h2>13. Templat brief (salin &amp; isi)</h2>
 <div class="two">
 <div>
 <p class="k">A · Ada voiceover</p>
@@ -270,7 +313,16 @@ Gunakan updated format.
 (Pilihan) Infografik kurangkan X%</pre>
 </div>
 </div>
+<p class="k">C · Video siap (overlay sahaja)</p>
+<pre>New Task:
+Link video: https://drive.google.com/file/d/…
 
-<div class="footer">Format Edit Video V-Stepper · disusun daripada Task 1–18 · fail sumber projek: STYLE.md, scripts/ (footage_gain.py, render_70mb.sh, gen*.py)</div>
+Edit video ni guna Hyperframes.
+Untuk video ini, hanya tambah sound effect, motion graphic,
+headline hook dan pills sahaja.
+Tunjukkan contoh gambar sebelum render.
+(Pilihan) Saiz tulisan: headline …px, sub headline …px, pills …px</pre>
+
+<div class="footer">Format Edit Video V-Stepper · disusun daripada Task 1–23 · fail sumber projek: STYLE.md, scripts/ (footage_gain.py, render_70mb.sh, gen*.py)</div>
 </body>
 </html>

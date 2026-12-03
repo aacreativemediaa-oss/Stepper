@@ -61,3 +61,10 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
 3. Jenis A: hantar draf caption, tunggu "ok". Kalau brief tak jelas (cth. bilangan level), tanya dulu.
 4. Pilih ≤10 klip; bina, lint, snapshot setiap babak dan semak visual.
 5. Render dengan `scripts/render_70mb.sh`; semak VO masih selari dan **frame akhir setiap blok grafik (terutama CTA)** sebelum hantar.
+
+## Format C — Video siap, overlay sahaja (Task 20–23)
+- Video & audio asal tidak diubah (tiada potongan, zoom, vignette, caption). Tambah headline hook, pills, motion graphics, SFX sahaja.
+- Saiz: headline 75px, sub-headline 40px, pills 35px, chip 30px. Pills di y=300px (bertindan 380/460px), ikut masa VO.
+- SFX jauh lebih perlahan daripada audio asal (~24–26 dB di bawah).
+- Kualiti asal: H.264 CRF 14 (~22–25 Mbps), 60fps, tiada had 70MB.
+- Hantar contoh gambar sebelum render; video final dinaik ke GitHub (Git LFS, folder final/) dan link muat turun diberi.
