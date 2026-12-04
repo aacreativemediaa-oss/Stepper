@@ -27,19 +27,19 @@ def ico(name):
 
 # pills: (id, start, end, top, icon, text, style)  style in {white, lime, yellow, pink, red}
 P = [
-    ('p_total', 4.84,  6.70, 300, 'body',    'TOTAL BODY WORKOUT', 'lime'),
-    ('p_jog',   6.72,  9.20, 300, 'cross',   'JOGGING: FOKUS STAMINA JE', 'white'),
-    ('p_step',  9.26, 16.10, 300, 'stepper', 'STEPPER: SEMUA OTOT BERGERAK', 'lime'),
-    ('p_otot',  10.80, 16.10, 372, 'check',   'LENGAN SAMPAI KAKI SERENTAK', 'white'),
-    ('p_trim',  14.74, 16.10, 444, 'fire',    'TRIM GELEBEH SEKALI', 'pink'),
-    ('p_gym',   16.12, 19.40, 300, 'cross',   'MALU KE GYM? SEGAN JOGGING?', 'white'),
-    ('p_rumah', 19.44, 23.30, 300, 'home',    'LAYAN KAT RUMAH JE', 'lime'),
-    ('p_kd',    21.44, 23.30, 372, 'tv',      'SAMBIL TENGOK K-DRAMA', 'yellow'),
-    ('p_ctr',   23.34, 28.30, 300, 'counter', 'ADA DIGITAL COUNTER', 'lime'),
-    ('p_trk',   25.24, 28.30, 372, 'check',   'TRACK STEPS &amp; KALORI', 'white'),
-    ('p_promo', 28.38, 31.10, 300, 'tag',     'HARGA TENGAH PROMO!', 'yellow'),
-    ('p_murah', 29.86, 31.10, 372, 'check',   'PALING MURAH TAHUN NI', 'lime'),
-    ('p_bag',   31.12, TOTAL, 300, 'bag',     'TEKAN BEG KUNING, CHECK OUT!', 'yellow'),
+    ('p_total', 4.84,  6.70, 480, 'body',    'TOTAL BODY WORKOUT', 'lime'),
+    ('p_jog',   6.72,  9.20, 480, 'cross',   'JOGGING: FOKUS STAMINA JE', 'white'),
+    ('p_step',  9.26, 16.10, 480, 'stepper', 'STEPPER: SEMUA OTOT BERGERAK', 'lime'),
+    ('p_otot',  10.80, 16.10, 552, 'check',   'LENGAN SAMPAI KAKI SERENTAK', 'white'),
+    ('p_trim',  14.74, 16.10, 624, 'fire',    'TRIM GELEBEH SEKALI', 'pink'),
+    ('p_gym',   16.12, 19.40, 480, 'cross',   'MALU KE GYM? SEGAN JOGGING?', 'white'),
+    ('p_rumah', 19.44, 23.30, 480, 'home',    'LAYAN KAT RUMAH JE', 'lime'),
+    ('p_kd',    21.44, 23.30, 552, 'tv',      'SAMBIL TENGOK K-DRAMA', 'yellow'),
+    ('p_ctr',   23.34, 28.30, 480, 'counter', 'ADA DIGITAL COUNTER', 'lime'),
+    ('p_trk',   25.24, 28.30, 552, 'check',   'TRACK STEPS &amp; KALORI', 'white'),
+    ('p_promo', 28.38, 31.10, 480, 'tag',     'HARGA TENGAH PROMO!', 'yellow'),
+    ('p_murah', 29.86, 31.10, 552, 'check',   'PALING MURAH TAHUN NI', 'lime'),
+    ('p_bag',   31.12, TOTAL, 480, 'bag',     'TEKAN BEG KUNING, CHECK OUT!', 'yellow'),
 ]
 COL = {'white': ('#fff', '#000'), 'lime': ('#c6ff00', '#000'), 'yellow': ('#ffd400', '#000'), 'pink': ('#ff2e7e', '#fff'), 'red': ('#ff3b30', '#fff')}
 pill_html, pill_js = [], []
@@ -106,8 +106,8 @@ html = f'''<!doctype html>
         <svg class="drop" style="left:160px;top:820px" viewBox="0 0 60 84"><path d="M30 0 C30 0 0 40 0 56 A30 28 0 0 0 60 56 C60 40 30 0 30 0Z" fill="#5ad1ff" stroke="#000" stroke-width="5"/></svg>
       </div>
       <div class="clip" id="sparks" data-start="28.38" data-duration="2.72" data-track-index="14" style="position:absolute;left:0;top:0;width:1080px;height:800px">
-        <svg class="spark" style="left:150px;top:250px" viewBox="0 0 60 60"><path d="M30 0 L37 23 L60 30 L37 37 L30 60 L23 37 L0 30 L23 23 Z" fill="#ffd400" stroke="#000" stroke-width="3"/></svg>
-        <svg class="spark" style="left:860px;top:230px" viewBox="0 0 60 60"><path d="M30 0 L37 23 L60 30 L37 37 L30 60 L23 37 L0 30 L23 23 Z" fill="#ffd400" stroke="#000" stroke-width="3"/></svg>
+        <svg class="spark" style="left:150px;top:430px" viewBox="0 0 60 60"><path d="M30 0 L37 23 L60 30 L37 37 L30 60 L23 37 L0 30 L23 23 Z" fill="#ffd400" stroke="#000" stroke-width="3"/></svg>
+        <svg class="spark" style="left:860px;top:410px" viewBox="0 0 60 60"><path d="M30 0 L37 23 L60 30 L37 37 L30 60 L23 37 L0 30 L23 23 Z" fill="#ffd400" stroke="#000" stroke-width="3"/></svg>
       </div>
       <div class="clip" id="arrows" data-start="32.50" data-duration="{TOTAL-32.50:.2f}" data-track-index="14">
         <svg viewBox="0 0 150 90"><path d="M15 15 L75 75 L135 15" fill="none" stroke="#ffd400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
