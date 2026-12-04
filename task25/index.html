@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+      :root { --pink:#ff2e7e; --lime:#c6ff00; --yellow:#ffd400; --red:#ff3b30; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; font-family: "Anton", sans-serif; }
+      .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .pw { position: absolute; left: 0; right: 0; text-align: center; }
+      .pill { display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; font-family: "Mont"; font-weight: 900;
+               font-size: 30px; border: 4px solid #000; box-shadow: 0 8px 0 rgba(0,0,0,0.85); white-space: nowrap; }
+      .pill svg { width: 34px; height: 34px; flex: none; }
+      #hook { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      .hl { display: block; font-size: 75px; line-height: 0.95; -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 10px 0 #000; }
+      .sub { display: inline-block; margin-top: 16px; font-size: 40px; line-height: 1; padding: 7px 22px 3px; background: var(--pink); color: #fff;
+              transform: rotate(-3deg); box-shadow: 0 10px 0 #000; }
+      .chip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-family: "Mont"; font-weight: 900; font-size: 30px; padding: 8px 20px;
+               border-radius: 999px; background: #000; color: var(--lime); border: 3px solid var(--lime); }
+      .chip svg { width: 34px; height: 34px; }
+      #arrows { position: absolute; left: 0; right: 0; top: 1380px; display: flex; flex-direction: column; align-items: center; }
+      #arrows svg { width: 140px; height: 84px; margin-top: -18px; }
+      .drop { position: absolute; width: 54px; height: 76px; }
+      .spark { position: absolute; width: 60px; height: 60px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.55" data-width="1080" data-height="1920">
+      <video class="clip bg" id="v0" src="assets/video/src.mp4" muted playsinline data-start="0" data-duration="28.55" data-media-start="0" data-track-index="1"></video>
+      <!-- original audio, untouched -->
+      <audio id="orig" src="assets/orig.wav" data-start="0" data-duration="28.55" data-volume="1" data-track-index="2"></audio>
+      
+
+      <!-- HOOK: headline 100px, sub-headline 47px -->
+      <div id="hook" class="clip" data-start="0" data-duration="4.10" data-track-index="10">
+        <div><span class="chip" id="hc"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="5"/><rect x="6" y="12" width="52" height="14" fill="#ff3b30" stroke="#000" stroke-width="5"/><path d="M20 6 V18 M44 6 V18" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg>KONSISTEN 10 MINIT</span></div>
+        <span class="hl" id="h1" style="color:var(--lime)">RAYA NANTI</span>
+        <span class="hl" id="h1b">PAKAI BAJU SAIZ M!</span>
+        <span class="sub" id="h2">BUAT STEPPER NI JE</span>
+      </div>
+
+            <div class="pw clip" id="p_total" data-start="4.14" data-duration="2.81" data-track-index="11" style="top:480px"><span class="pill" id="p_total_i" style="background:#c6ff00;color:#000"><svg viewBox="0 0 64 64"><circle cx="32" cy="10" r="7" fill="#c6ff00" stroke="#000" stroke-width="3"/><path d="M20 22 H44 L41 40 H23 Z" fill="#c6ff00" stroke="#000" stroke-width="3"/><path d="M20 22 L10 38 M44 22 L54 38 M26 40 L22 60 M38 40 L42 60" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg>TOTAL BODY WORKOUT</span></div>
+      <div class="pw clip" id="p_otot" data-start="6.98" data-duration="3.12" data-track-index="12" style="top:480px"><span class="pill" id="p_otot_i" style="background:#fff;color:#000"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#000"/><path d="M18 33 L28 43 L47 22" fill="none" stroke="#c6ff00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>LENGAN SAMPAI KAKI SERENTAK</span></div>
+      <div class="pw clip" id="p_sek" data-start="10.14" data-duration="2.34" data-track-index="13" style="top:480px"><span class="pill" id="p_sek_i" style="background:#ffd400;color:#000"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="26" fill="#fff" stroke="#000" stroke-width="5"/><path d="M32 34 V18 M32 34 L44 40" stroke="#ff2e7e" stroke-width="6" stroke-linecap="round"/><rect x="26" y="2" width="12" height="8" rx="2" fill="#000"/></svg>BUAT SEKEJAP JE</span></div>
+      <div class="pw clip" id="p_peluh" data-start="11.30" data-duration="1.18" data-track-index="11" style="top:552px"><span class="pill" id="p_peluh_i" style="background:#fff;color:#000"><svg viewBox="0 0 64 64"><path d="M32 4 C32 4 10 32 10 44 A22 20 0 0 0 54 44 C54 32 32 4 32 4Z" fill="#5ad1ff" stroke="#000" stroke-width="5"/></svg>BERPELUH GILA</span></div>
+      <div class="pw clip" id="p_gym" data-start="12.52" data-duration="3.53" data-track-index="12" style="top:480px"><span class="pill" id="p_gym_i" style="background:#fff;color:#000"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#000"/><path d="M20 20 L44 44 M44 20 L20 44" stroke="#ff3b30" stroke-width="8" stroke-linecap="round"/></svg>MALU KE GYM? SEGAN JOGGING?</span></div>
+      <div class="pw clip" id="p_tv" data-start="16.08" data-duration="2.22" data-track-index="13" style="top:480px"><span class="pill" id="p_tv_i" style="background:#c6ff00;color:#000"><svg viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="36" rx="5" fill="#000"/><rect x="10" y="16" width="44" height="24" fill="#5ad1ff"/><path d="M22 56 L42 56 M32 46 L32 56" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg>LAYAN SAMBIL TENGOK TV</span></div>
+      <div class="pw clip" id="p_ctr" data-start="18.34" data-duration="5.31" data-track-index="11" style="top:480px"><span class="pill" id="p_ctr_i" style="background:#c6ff00;color:#000"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="10" fill="#ff3b30" stroke="#000" stroke-width="4"/><rect x="16" y="18" width="32" height="22" rx="3" fill="#c8e6a0" stroke="#000" stroke-width="3"/></svg>ADA COUNTER SEKALI</span></div>
+      <div class="pw clip" id="p_trk" data-start="20.44" data-duration="3.21" data-track-index="12" style="top:552px"><span class="pill" id="p_trk_i" style="background:#fff;color:#000"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#000"/><path d="M18 33 L28 43 L47 22" fill="none" stroke="#c6ff00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>TRACK STEPS &amp; KALORI</span></div>
+      <div class="pw clip" id="p_promo" data-start="23.68" data-duration="2.57" data-track-index="13" style="top:480px"><span class="pill" id="p_promo_i" style="background:#ffd400;color:#000"><svg viewBox="0 0 64 64"><path d="M6 30 L30 6 H58 V34 L34 58 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="46" cy="18" r="5" fill="#000"/></svg>HARGA TENGAH PROMO!</span></div>
+      <div class="pw clip" id="p_lepas" data-start="24.94" data-duration="1.31" data-track-index="11" style="top:552px"><span class="pill" id="p_lepas_i" style="background:#ff3b30;color:#fff"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#000"/><path d="M20 20 L44 44 M44 20 L20 44" stroke="#ff3b30" stroke-width="8" stroke-linecap="round"/></svg>JANGAN TERLEPAS</span></div>
+      <div class="pw clip" id="p_bag" data-start="26.30" data-duration="2.25" data-track-index="12" style="top:480px"><span class="pill" id="p_bag_i" style="background:#ffd400;color:#000"><svg viewBox="0 0 80 80"><path d="M14 26 H66 L62 72 H18 Z" fill="#ffd400" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M28 30 V20 A12 12 0 0 1 52 20 V30" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg>CHECK OUT DI BEG KUNING!</span></div>
+
+      <div class="clip" id="drops" data-start="11.30" data-duration="1.20" data-track-index="14" style="position:absolute;left:0;top:0;width:1080px;height:1100px">
+        <svg class="drop" style="left:120px;top:560px" viewBox="0 0 60 84"><path d="M30 0 C30 0 0 40 0 56 A30 28 0 0 0 60 56 C60 40 30 0 30 0Z" fill="#5ad1ff" stroke="#000" stroke-width="5"/></svg>
+        <svg class="drop" style="left:900px;top:600px" viewBox="0 0 60 84"><path d="M30 0 C30 0 0 40 0 56 A30 28 0 0 0 60 56 C60 40 30 0 30 0Z" fill="#5ad1ff" stroke="#000" stroke-width="5"/></svg>
+        <svg class="drop" style="left:160px;top:820px" viewBox="0 0 60 84"><path d="M30 0 C30 0 0 40 0 56 A30 28 0 0 0 60 56 C60 40 30 0 30 0Z" fill="#5ad1ff" stroke="#000" stroke-width="5"/></svg>
+      </div>
+      <div class="clip" id="sparks" data-start="23.68" data-duration="2.57" data-track-index="14" style="position:absolute;left:0;top:0;width:1080px;height:800px">
+        <svg class="spark" style="left:150px;top:430px" viewBox="0 0 60 60"><path d="M30 0 L37 23 L60 30 L37 37 L30 60 L23 37 L0 30 L23 23 Z" fill="#ffd400" stroke="#000" stroke-width="3"/></svg>
+        <svg class="spark" style="left:860px;top:410px" viewBox="0 0 60 60"><path d="M30 0 L37 23 L60 30 L37 37 L30 60 L23 37 L0 30 L23 23 Z" fill="#ffd400" stroke="#000" stroke-width="3"/></svg>
+      </div>
+      <div class="clip" id="arrows" data-start="26.50" data-duration="2.05" data-track-index="14">
+        <svg viewBox="0 0 150 90"><path d="M15 15 L75 75 L135 15" fill="none" stroke="#ffd400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 150 90"><path d="M15 15 L75 75 L135 15" fill="none" stroke="#ffd400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 150 90"><path d="M15 15 L75 75 L135 15" fill="none" stroke="#ffd400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // hook
+      tl.fromTo("#hc", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.05);
+      tl.fromTo("#h1", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 1.76);
+      tl.fromTo("#h1b", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 2.00);
+      tl.to("#root", { keyframes: { x: [0, -12, 10, -6, 0] }, duration: 0.22 }, 2.05);
+      tl.fromTo("#h2", { scale: 0, rotation: -15 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.4)" }, 0.74);
+      tl.to("#h2", { scale: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.10);
+      // pills
+            tl.fromTo("#p_total_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 4.16);
+      tl.to("#p_total_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.04);
+      tl.fromTo("#p_otot_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 7.00);
+      tl.to("#p_otot_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 7.88);
+      tl.fromTo("#p_sek_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 10.16);
+      tl.to("#p_sek_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.04);
+      tl.fromTo("#p_peluh_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 11.32);
+      tl.fromTo("#p_gym_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 12.54);
+      tl.to("#p_gym_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 13.42);
+      tl.fromTo("#p_tv_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 16.10);
+      tl.to("#p_tv_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 16.98);
+      tl.fromTo("#p_ctr_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 18.36);
+      tl.to("#p_ctr_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 19.24);
+      tl.fromTo("#p_trk_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 20.46);
+      tl.to("#p_trk_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21.34);
+      tl.fromTo("#p_promo_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 23.70);
+      tl.to("#p_promo_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.58);
+      tl.fromTo("#p_lepas_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 24.96);
+      tl.fromTo("#p_bag_i", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.32, ease: "back.out(2.4)" }, 26.32);
+      tl.to("#p_bag_i", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 27.20);
+      // motion graphics
+      tl.fromTo("#drops .drop", { y: -120, opacity: 0, scale: 0.4 }, { y: 140, opacity: 1, scale: 1, duration: 1.1, ease: "power2.in", stagger: 0.12 }, 11.32);
+      tl.fromTo("#sparks .spark", { scale: 0, rotation: 0 }, { scale: 1, rotation: 90, duration: 0.5, ease: "back.out(2)", yoyo: true, repeat: 3, stagger: 0.2 }, 23.74);
+      tl.fromTo("#arrows svg", { y: -30, opacity: 0 }, { y: 20, opacity: 1, duration: 0.4, stagger: 0.12, repeat: 3, yoyo: true, ease: "sine.inOut" }, 26.50);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
