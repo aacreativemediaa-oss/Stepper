@@ -62,9 +62,17 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
 4. Pilih ≤10 klip; bina, lint, snapshot setiap babak dan semak visual.
 5. Render dengan `scripts/render_70mb.sh`; semak VO masih selari dan **frame akhir setiap blok grafik (terutama CTA)** sebelum hantar.
 
-## Format C — Video siap, overlay sahaja (Task 20–23)
+## Format C — Video siap, overlay sahaja (Task 20–25)
 - Video & audio asal tidak diubah (tiada potongan, zoom, vignette, caption). Tambah headline hook, pills, motion graphics, SFX sahaja.
 - Saiz: headline 75px, sub-headline 40px, pills 35px, chip 30px. Pills di y=300px (bertindan 380/460px), ikut masa VO.
 - SFX jauh lebih perlahan daripada audio asal (~24–26 dB di bawah).
 - Kualiti asal: H.264 CRF 14 (~22–25 Mbps), 60fps, tiada had 70MB.
 - Hantar contoh gambar sebelum render; video final dinaik ke GitHub (Git LFS, folder final/) dan link muat turun diberi.
+- Mulai Task 24: pills 30px di y=480px (bertindan 552/624px); tiada SFX bila brief tak minta.
+- **Mulai Task 26: infografik pada scene yang berkaitan.** Bila VO sebut topik yang ada infografik, papar infografik itu dan **jangan papar pills** dalam tempoh yang sama. Pills hanya untuk scene tanpa infografik.
+  - Otot / total body workout / lengan sampai kaki → **rajah otot** (depan & belakang).
+  - Kalori ikut berat / "10 minit bakar X kalori" → **jadual kalori** (baris satu per satu).
+  - Stepper vs jogging / briskwalk → **kad perbandingan** (VS).
+  - Digital counter → kad counter (✓STEPS ✓MASA ✓KALORI).
+  - Harga promo → tag harga.
+  - Saiz infografik ikut versi 90% (Task 18); tiada tulisan >75px dalam Format C.
