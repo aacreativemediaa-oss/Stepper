@@ -44,7 +44,7 @@
 <body>
 
 <div class="cover">
-  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 25</div>
+  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 27</div>
   <h1>FORMAT EDIT VIDEO<br>V-STEPPER</h1>
   <div class="sub">Format lengkap untuk menghasilkan video iklan V-Stepper dengan Hyperframes — untuk video <b>ada voiceover (VO)</b>, <b>tanpa voiceover</b>, dan <b>video siap (overlay sahaja)</b>.</div>
   <div class="bar"></div>
@@ -188,13 +188,13 @@
 
 <div class="page"></div>
 <h2 style="background:#ffd400;color:#000">9. Format C — Video SIAP: overlay sahaja</h2>
-<p>Untuk video yang <b>dah siap dipotong dan ada VO</b> (fail .MOV/.MP4 dari Drive). Hanya tambah: <b>headline hook, pills, motion graphics, sound effect</b>. Tiada caption, tiada potongan baru.</p>
+<p>Untuk video yang <b>dah siap dipotong dan ada VO</b> (fail .MOV/.MP4 dari Drive). Hanya tambah: <b>headline hook + infografik/pills</b>. <b>Motion graphics &amp; sound effect hanya bila diminta dalam brief.</b> Tiada caption, tiada potongan baru.</p>
 <h3>Spesifikasi output</h3>
 <table>
   <tr><th style="width:32%">Perkara</th><th>Format</th></tr>
   <tr><td>Video asal</td><td><b>Tidak diubah</b> — potongan, warna &amp; tempoh kekal. Tiada zoom, vignette, kilatan, bar progres.</td></tr>
   <tr><td>Audio asal</td><td><b>Tidak diubah</b> — volume 100% (disemak: korelasi ≥0.99, beza paras &lt;0.1 dB).</td></tr>
-  <tr><td>Kualiti</td><td><b>Kekalkan kualiti asal</b>: sumber HEVC → H.264 CRF 14 (~22–25 Mbps). <b>Tiada had 70MB</b> (biasanya 115–145MB). Disemak SSIM ≈0.98 berbanding sumber.</td></tr>
+  <tr><td>Kualiti</td><td><b>Kekalkan kualiti asal</b>: sumber HEVC → H.264 CRF 14 (~22–25 Mbps). <b>Tiada had 70MB</b> (biasanya 105–145MB). Disemak SSIM ≈0.98 berbanding sumber.</td></tr>
   <tr><td>Resolusi / fps</td><td>1080×1920, <b>60fps</b>. Kalau sumber 30fps, tetap render 60fps (frame asal diulang; grafik lebih licin) — atau 30fps jika diminta.</td></tr>
   <tr><td>Penghantaran</td><td><b>Link GitHub</b> untuk muat turun: video disimpan dengan Git LFS dalam folder <span class="mono">final/</span> (repo public). Link terus: <span class="mono">media.githubusercontent.com/media/…/final/&lt;fail&gt;.mp4</span></td></tr>
 </table>
@@ -214,13 +214,13 @@
       <tr><td>Otot, total body workout, lengan sampai kaki</td><td>Rajah otot (depan &amp; belakang)</td></tr>
       <tr><td>Kalori terbakar ikut minit / berat badan</td><td>Jadual kalori (baris satu per satu)</td></tr>
       <tr><td>Stepper vs jogging / briskwalk / gym</td><td>Kad perbandingan VS</td></tr>
-      <tr><td>Digital counter</td><td>Kad counter ✓STEPS ✓MASA ✓KALORI</td></tr>
+      <tr><td>Digital counter</td><td>Kad counter ✓STEPS ✓MASA ✓KALORI (skrin tulis "STEPS" — tiada nombor palsu)</td></tr>
       <tr><td>Harga promo</td><td>Tag harga</td></tr>
     </table></li>
   <li><b>Hook</b> (0–5/6s, sehingga potongan pertama): chip + headline 2 baris + sub-headline. Diambil daripada ayat pembukaan VO.</li>
   <li><b>Pills</b> (scene tanpa infografik): <b>30px</b> di <b>y = 480px</b> (mulai Task 24), bertindan di <b>552px</b> dan <b>624px</b> bila ayat bersambung. Hilang bila ayat seterusnya bermula.</li>
   <li>Warna pill ikut makna: hijau = manfaat/✓, kuning = masa/harga/CTA, pink = kalori, merah = ✗ / rugi, putih = sokongan.</li>
-  <li><b>Motion graphics</b>: titisan peluh (bakar kalori / berpeluh), kilauan bintang (promo), anak panah kuning ke bawah (CTA beg kuning).</li>
+  <li><b>Motion graphics</b> (hanya bila diminta): titisan peluh (bakar kalori / berpeluh), kilauan bintang (promo), anak panah kuning ke bawah (CTA beg kuning).</li>
   <li><b>Sound effect</b> (hanya bila diminta dalam brief): pop setiap pill, impact pada hook, cha-ching pada promo, ding pada CTA — <b>jauh lebih perlahan daripada audio asal</b> (~24–26 dB di bawah).</li>
   <li>Ejaan VO dibetulkan dalam pill: <b>gelebeh</b>, <b>beg kuning</b> (bukan bet/beli), <b>briskwalk</b>; jika VO sebut "jogging", pill ikut "jogging".</li>
 </ul>
@@ -228,12 +228,12 @@
 <ol>
   <li>Muat turun video dari Drive; semak resolusi, fps (30/60), tempoh, paras audio.</li>
   <li>Transkrip VO (masa setiap perkataan) + kesan potongan babak.</li>
-  <li>Bina hook + pills + motion graphics + SFX.</li>
+  <li>Bina hook + infografik/pills (+ motion graphics/SFX jika diminta).</li>
   <li><b>Hantar contoh gambar (contact sheet) sebelum render</b> — tunggu "ok".</li>
   <li>Render kualiti asal → semak audio asal, SFX, SSIM, frame setiap blok.</li>
   <li>Naik ke GitHub (LFS, folder <span class="mono">final/</span>) → hantar link muat turun.</li>
 </ol>
-<div class="box warn"><b>Kuota Git LFS percuma ±1GB storan &amp; 1GB muat turun sebulan.</b> Setiap video ±120MB → padam video lama dari <span class="mono">final/</span> selepas dimuat turun. (GitHub Release tidak dibenarkan dalam sesi ini.)</div>
+<div class="box warn"><b>Kuota Git LFS percuma ±1GB storan &amp; 1GB muat turun sebulan.</b> Setiap video ±105–145MB → padam video lama dari <span class="mono">final/</span> selepas dimuat turun. <b>Nota:</b> fail yang dipadam masih dikira dalam kuota storan LFS (kekal dalam sejarah repo); untuk kosongkan kuota sepenuhnya, padam &amp; buat semula repo selepas semua video dimuat turun. (Task 20–26 dipadam dari <span class="mono">final/</span> selepas Task 27.) (GitHub Release tidak dibenarkan dalam sesi ini.)</div>
 
 <div class="page"></div>
 <h2>10. Data, fakta &amp; angka</h2>
@@ -275,7 +275,8 @@
   <li>☐ 1080×1920, 60fps, tiada muzik latar; ≤70MB (A/B) atau kualiti asal (C)</li>
   <li>☐ (VO) Caption diluluskan; VO selari dengan asal (beza paras &lt;0.5 dB)</li>
   <li>☐ A/B: headline 100px, sub-headline 47px, caption 40px di y=1450px, <b>tiada tulisan &gt;100px</b></li>
-  <li>☐ C: headline 75px, sub-headline 40px, pills 35px; video &amp; audio asal tak diubah; SFX jauh lebih perlahan</li>
+  <li>☐ C: headline 75px, sub-headline 40px, pills 30px di y=480px; tiada tulisan &gt;75px; video &amp; audio asal tak diubah</li>
+  <li>☐ C: infografik pada scene berkaitan (tiada pills serentak); SFX hanya jika diminta &amp; jauh lebih perlahan</li>
   <li>☐ C: contoh gambar dihantar &amp; diluluskan sebelum render; link GitHub disemak boleh dimuat turun</li>
   <li>☐ Tiada tulisan terkeluar dari skrin / bertindih dengan grafik lain</li>
   <li>☐ Frame akhir <b>setiap blok grafik</b> disemak — terutama <b>CTA</b></li>
@@ -327,11 +328,12 @@ Gunakan updated format.
 Link video: https://drive.google.com/file/d/…
 
 Edit video ni guna Hyperframes.
-Untuk video ini, hanya tambah sound effect, motion graphic,
-headline hook dan pills sahaja.
+Untuk video ini, hanya tambah headline hook,
+infografik/pills sahaja.
 Tunjukkan contoh gambar sebelum render.
+(Pilihan) Tambah motion graphic / sound effect.
 (Pilihan) Saiz tulisan: headline …px, sub headline …px, pills …px</pre>
 
-<div class="footer">Format Edit Video V-Stepper · disusun daripada Task 1–23 · fail sumber projek: STYLE.md, scripts/ (footage_gain.py, render_70mb.sh, gen*.py)</div>
+<div class="footer">Format Edit Video V-Stepper · disusun daripada Task 1–27 · fail sumber projek: STYLE.md, scripts/ (footage_gain.py, render_70mb.sh, gen*.py)</div>
 </body>
 </html>

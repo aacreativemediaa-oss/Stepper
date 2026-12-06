@@ -1,6 +1,6 @@
 # Format edit video stepper (terkini)
 
-Rujukan tetap untuk setiap video baru. Kemas kini terakhir: sebelum Task 14.
+Rujukan tetap untuk setiap video baru. Kemas kini terakhir: selepas Task 27.
 
 ## Output
 - 1080×1920 menegak, **60fps**, dibina dengan Hyperframes.
@@ -62,7 +62,7 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
 4. Pilih ≤10 klip; bina, lint, snapshot setiap babak dan semak visual.
 5. Render dengan `scripts/render_70mb.sh`; semak VO masih selari dan **frame akhir setiap blok grafik (terutama CTA)** sebelum hantar.
 
-## Format C — Video siap, overlay sahaja (Task 20–25)
+## Format C — Video siap, overlay sahaja (Task 20–27)
 - Video & audio asal tidak diubah (tiada potongan, zoom, vignette, caption). Tambah headline hook, pills, motion graphics, SFX sahaja.
 - Saiz: headline 75px, sub-headline 40px, pills 35px, chip 30px. Pills di y=300px (bertindan 380/460px), ikut masa VO.
 - SFX jauh lebih perlahan daripada audio asal (~24–26 dB di bawah).
@@ -76,3 +76,6 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
   - Digital counter → kad counter (✓STEPS ✓MASA ✓KALORI).
   - Harga promo → tag harga.
   - Saiz infografik ikut versi 90% (Task 18); tiada tulisan >75px dalam Format C.
+  - Kad counter: skrin tulis "STEPS" — tiada nombor palsu.
+- Brief terkini (Task 26–27): hanya headline hook + infografik/pills; motion graphics & SFX hanya bila diminta.
+- Kuota Git LFS ±1GB: padam video lama dari final/ selepas dimuat turun (Task 20–26 dipadam selepas Task 27). Fail dipadam masih dikira dalam kuota storan (sejarah repo).
