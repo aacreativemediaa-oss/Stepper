@@ -111,7 +111,7 @@ html = f'''      <!-- HOOK: headline 100px, sub-headline 47px -->
         {rows}
         <div class="note" id="e1n">*Anggaran. Bergantung pada kelajuan &amp; intensiti langkah.</div>
       </div>
-      <div id="e1c" class="g clip" {D(e1, e2, 7.0)} data-track-index="12" style="top:1240px">
+      <div id="e1c" class="g clip" {D(e1, e2, 7.0)} data-track-index="12" style="top:1130px">
         <span class="blk pink" id="e1x" style="font-size:47px">LAGI BERAT BADAN, LAGI BANYAK KALORI!</span>
       </div>
 
@@ -179,7 +179,9 @@ html = f'''      <!-- HOOK: headline 100px, sub-headline 47px -->
 '''
 rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.85:.2f});
       tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.75+i*0.85:.2f});''' for i in range(7))
-js = f'''      // hook
+js = f'''      // infografik 90%
+      tl.set(["#e1", "#e2", "#e3"], {{ scale: 0.9, transformOrigin: "50% 0%" }}, 0);
+      // hook
       tl.fromTo("#h1", {{ x: -1100 }}, {{ x: 0, duration: 0.3, ease: "power4.out" }}, 0.05);
       tl.fromTo("#h1b", {{ x: 1100 }}, {{ x: 0, duration: 0.3, ease: "power4.out" }}, 0.35);
       tl.to("#root", {{ keyframes: {{ x: [0, -14, 12, -8, 6, 0] }}, duration: 0.25 }}, 0.65);

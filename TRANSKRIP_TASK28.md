@@ -1,6 +1,6 @@
 # Task 28: 10 Minit Stepper, Raya 2027 boleh pakai saiz M
 
-Tiada voiceover (Format B). Bunyi asal footage: setiap klip −57 LUFS (had +12 dB); klip counter dimatikan (ada muzik). SFX perlahan. Saiz 69.6 MB, 47s, 1080×1920 60fps.
+Tiada voiceover (Format B). Bunyi asal footage: setiap klip −57 LUFS (had +12 dB); klip counter dimatikan (ada muzik). SFX perlahan. Kualiti asal: H.264 CRF 14 (~15.9 Mbps, setara footage 12.7–16.4 Mbps), tiada had 70MB; 93.5 MB, 47s, 1080×1920 60fps. Infografik (jadual, otot, afterburn) 90%.
 Kalori 10 minit: 50–100kg ikut jadual rujukan pengguna; 110kg ±230 disambung (anggaran).
 Afterburn (EPOC): intensiti tinggi tambah ±6–15% kalori sesi senaman (ACE, Cleveland Clinic, Børsheim & Bahr 2003); rentak santai kesan kecil.
 

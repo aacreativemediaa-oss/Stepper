@@ -263,7 +263,7 @@
         <div class="krow" id="r0"><span class="kg">50KG</span><span class="bar"><i id="b0" style="width:43.5%"></i></span><span class="v">±100<small>KAL</small></span></div><div class="krow" id="r1"><span class="kg">60KG</span><span class="bar"><i id="b1" style="width:52.2%"></i></span><span class="v">±120<small>KAL</small></span></div><div class="krow" id="r2"><span class="kg">70KG</span><span class="bar"><i id="b2" style="width:60.9%"></i></span><span class="v">±140<small>KAL</small></span></div><div class="krow" id="r3"><span class="kg">80KG</span><span class="bar"><i id="b3" style="width:69.6%"></i></span><span class="v">±160<small>KAL</small></span></div><div class="krow" id="r4"><span class="kg">90KG</span><span class="bar"><i id="b4" style="width:78.3%"></i></span><span class="v">±180<small>KAL</small></span></div><div class="krow" id="r5"><span class="kg">100KG</span><span class="bar"><i id="b5" style="width:91.3%"></i></span><span class="v">±210<small>KAL</small></span></div><div class="krow top" id="r6"><span class="kg">110KG</span><span class="bar"><i id="b6" style="width:100.0%"></i></span><span class="v">±230<small>KAL</small></span></div>
         <div class="note" id="e1n">*Anggaran. Bergantung pada kelajuan &amp; intensiti langkah.</div>
       </div>
-      <div id="e1c" class="g clip" data-start="11.00" data-duration="2.00" data-track-index="12" style="top:1240px">
+      <div id="e1c" class="g clip" data-start="11.00" data-duration="2.00" data-track-index="12" style="top:1130px">
         <span class="blk pink" id="e1x" style="font-size:47px">LAGI BERAT BADAN, LAGI BANYAK KALORI!</span>
       </div>
 
@@ -413,6 +413,8 @@
       tl.fromTo("#flash",{opacity:0.75},{opacity:0,duration:0.14,ease:"power1.out",immediateRender:false},42.50);
       tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: 47.0, ease: "none" }, 0);
 
+      // infografik 90%
+      tl.set(["#e1", "#e2", "#e3"], { scale: 0.9, transformOrigin: "50% 0%" }, 0);
       // hook
       tl.fromTo("#h1", { x: -1100 }, { x: 0, duration: 0.3, ease: "power4.out" }, 0.05);
       tl.fromTo("#h1b", { x: 1100 }, { x: 0, duration: 0.3, ease: "power4.out" }, 0.35);
