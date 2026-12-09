@@ -44,7 +44,7 @@
 <body>
 
 <div class="cover">
-  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 27</div>
+  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 29</div>
   <h1>FORMAT EDIT VIDEO<br>V-STEPPER</h1>
   <div class="sub">Format lengkap untuk menghasilkan video iklan V-Stepper dengan Hyperframes — untuk video <b>ada voiceover (VO)</b>, <b>tanpa voiceover</b>, dan <b>video siap (overlay sahaja)</b>.</div>
   <div class="bar"></div>
@@ -55,7 +55,7 @@
   <tr><th style="width:32%">Perkara</th><th>Format</th></tr>
   <tr><td>Resolusi</td><td><b>1080 × 1920</b> (menegak 9:16)</td></tr>
   <tr><td>Frame rate</td><td><b>60fps</b></td></tr>
-  <tr><td>Saiz fail</td><td><b>≤ 70MB</b>. Bitrate video dikira ikut durasi; kalau masih lebih, video di-encode semula 2-pass (audio tak disentuh).</td></tr>
+  <tr><td>Saiz fail / kualiti</td><td><b>A:</b> ≤ 70MB (bitrate ikut durasi; 2-pass jika lebih, audio tak disentuh).<br><b>B (mulai Task 28): ikut kualiti video asal</b> — H.264 CRF 14, tiada had 70MB (~15–21 Mbps, setara footage 12.7–16.4 Mbps; 40–47s ≈ 95–105MB).</td></tr>
   <tr><td>Muzik latar</td><td><b>Tiada</b></td></tr>
   <tr><td>Alat</td><td>Hyperframes (HTML + GSAP → MP4)</td></tr>
   <tr><td>Bilangan klip</td><td><b>Maksimum 10 klip</b>. Intro satu shot sahaja (jangan tukar laju).</td></tr>
@@ -80,6 +80,7 @@
   <tr><td>Jadual berat badan vs kalori</td><td>Lebar <b>864px</b> · tinggi baris <b>101px</b> · berat &amp; kalori <b>68px</b> · header <b>25px</b> · bar tinggi 40px</td></tr>
   <tr><td>Rajah otot (depan &amp; belakang)</td><td>Lebar panel <b>882px</b> · pill otot <b>32px</b> · label DEPAN/BELAKANG 25px</td></tr>
   <tr><td>Nota "*Anggaran…" / baris fakta</td><td>20–28px</td></tr>
+  <tr><td><b>Format B mulai Task 28</b></td><td>Panel infografik (jadual kalori, rajah otot, graf afterburn) dipapar pada <b>90%</b> (lebar ±900px); tajuk ①②③ kekal 47px.</td></tr>
 </table>
 
 <h2>3. Font &amp; warna</h2>
@@ -123,13 +124,13 @@
 <h2>6. Grafik &amp; overlay</h2>
 <table>
   <tr><th style="width:32%">Elemen</th><th>Penerangan</th></tr>
-  <tr><td>Hook</td><td>Headline 100px + sub-headline 47px atas blok berwarna, bunyi impact + gegar skrin. Ikon sokongan (⚠, api, jam randik, kalendar) bila sesuai.</td></tr>
+  <tr><td>Hook</td><td>Headline 100px + sub-headline 47px atas blok berwarna, bunyi impact + gegar skrin. Ikon sokongan (⚠, api, jam randik, kalendar) bila sesuai. Hook "Raya 2027 pakai saiz M/S": baju pink dengan tag saiz bertukar (XL → L/M → M/S ✓).</td></tr>
   <tr><td>Education bernombor</td><td>Lencana ①②③ (bulat pink/merah) + tajuk atas blok hijau.</td></tr>
   <tr><td>Jadual / senarai</td><td>Baris keluar <b>satu demi satu</b> (cth. 50kg → 100kg). Kalau "terus mula dengan kalori", baris pertama dah ada pada frame pertama.</td></tr>
   <tr><td>Pill</td><td>Pill ✓ dengan ikon (rumah, TV, kasut, dumbbell), pill ⚠ merah untuk risiko, pill hijau "cara betul".</td></tr>
-  <tr><td>Ilustrasi</td><td>Dilukis sendiri (SVG) bila folder tiada gambar: kalendar 2026→2027, rajah otot depan/belakang, muscle flex, tapak kaki, api, kasut, dumbbell, meter laju, ikon repost, orang berjalan.</td></tr>
-  <tr><td>USP</td><td>"MULTIFUNCTION COUNTER" + ✓STEPS ✓MASA ✓KALORI · "BERAT TAK SAMPAI 6KG" + bulatan hijau "5.9KG" pada penimbang · "100KG+" (kiraan).</td></tr>
-  <tr><td>CTA</td><td>Kalendar 2026 → 2027 + soalan, kemudian kad putih (cth. "START STEPPER SEKARANG!"). Pill <b>beg kuning</b> + anak panah ke bawah hanya bila CTA sebut beg kuning.</td></tr>
+  <tr><td>Ilustrasi</td><td>Dilukis sendiri (SVG) bila folder tiada gambar: kalendar 2026→2027, rajah otot depan/belakang, muscle flex, tapak kaki, api, kasut, dumbbell, meter laju, ikon repost, orang berjalan, <b>graf afterburn</b> (SENAMAN → ekor AFTERBURN 🔥), TV K-Drama + hati, baju tag saiz, tag harga + bintang.</td></tr>
+  <tr><td>USP</td><td>"MULTIFUNCTION COUNTER" + ✓STEPS ✓MASA ✓KALORI · "BERAT TAK SAMPAI 6KG" + bulatan hijau "5.9KG" pada penimbang · "100KG+" (kiraan) · "BOLEH MONITOR DIGITAL COUNTER" ✓JUMLAH STEPS ✓KALORI BURN · "BOLEH STEPPER SAMBIL TENGOK K-DRAMA!" · tag "HARGA TENGAH PROMO!" + cop "RUGI TAK GRAB!".</td></tr>
+  <tr><td>CTA</td><td>Kalendar 2026 → 2027 + soalan, kemudian kad putih (cth. "START STEPPER SEKARANG!"). Pill <b>beg kuning</b> + anak panah ke bawah hanya bila CTA sebut beg kuning.<br><b>Format B mulai Task 28: CTA "Checkout di beg kuning" = pill kuning sahaja</b> (47px, ikon beg, tiada kad putih) di <b>bawah kiri</b> (x=40px, y≈1430px) + anak panah kuning ke bawah.</td></tr>
   <tr><td>Overlay</td><td>Vignette + bar progres pink → hijau di atas.</td></tr>
 </table>
 
@@ -173,7 +174,9 @@
   <li>Semak footage (tiada percakapan → semua mesej sebagai teks motion graphics).</li>
   <li>Kalau brief tak jelas (cth. "Level 1–5" tapi 4 diterangkan, hook tak dinyatakan) → <b>tanya dulu</b>.</li>
   <li>Fakta dari Internet dicari dan disertakan sumber; angka anggaran ditanda "*Anggaran".</li>
-  <li>Bina, snapshot setiap babak → render final → semak frame setiap blok → hantar.</li>
+  <li>Bina, snapshot setiap babak → <b>hantar contoh gambar (satu frame setiap babak) + jadual masa, tunggu "ok"</b>.</li>
+  <li>Render final <b>kualiti asal</b> (CRF 14, 60fps) → semak frame setiap blok (terutama CTA) → hantar fail.</li>
+  <li>Tukar shot footage berbanding video sebelum ini.</li>
 </ol>
 <h3>Struktur &amp; durasi biasa</h3>
 <table>
@@ -182,8 +185,10 @@
   <tr><td>Mini hook (jika ada)</td><td>~2s</td><td>Pelekat save 47px (cth. "SAVE VIDEO NI SEBELUM HILANG!")</td></tr>
   <tr><td>Education (setiap poin)</td><td>6–10s</td><td>Lencana ①②③ + tajuk + ilustrasi + pill. Jadual kalori: 10s, baris satu per satu.</td></tr>
   <tr><td>USP (setiap poin)</td><td>3.5–4s</td><td>Counter, &lt;6kg (5.9KG), 100KG+, otot seluruh badan</td></tr>
-  <tr><td>CTA</td><td>3s + 4s</td><td>Kalendar 2027 + soalan → kad "START STEPPER SEKARANG!" / "REPOST VIDEO NI!"</td></tr>
-  <tr><td colspan="3"><b>Jumlah biasa: 30–45 saat</b>. Setiap mesej teks dipapar ≥2.5–3s supaya sempat dibaca, atau ikut durasi yang diminta.</td></tr>
+  <tr><td>Tips</td><td>5s</td><td>Lencana TIPS + ilustrasi (cth. kasut + gelombang impak) + 2 baris</td></tr>
+  <tr><td>Harga promo</td><td>3.5s</td><td>Tag kuning "HARGA TENGAH PROMO!" + bintang → cop merah "RUGI TAK GRAB!"</td></tr>
+  <tr><td>CTA</td><td>3s + 4s / 4.5s</td><td>Kalendar 2027 + soalan → kad "START STEPPER SEKARANG!" / "REPOST VIDEO NI!" — atau (Task 28+) pill kuning "CHECKOUT DI BEG KUNING" bawah kiri</td></tr>
+  <tr><td colspan="3"><b>Jumlah biasa: 30–47 saat</b> (Task 28: 47s, 9 klip; Task 29: 40s, 8 klip). Setiap mesej teks dipapar ≥2.5–3s supaya sempat dibaca, atau ikut durasi yang diminta.</td></tr>
 </table>
 
 <div class="page"></div>
@@ -245,12 +250,16 @@
   <tr><th style="width:30%">Data</th><th>Nilai yang digunakan</th></tr>
   <tr><td>Kalori stepper 10 minit (rujukan pengguna)</td><td>50kg ±100 · 60kg ±120 · 70kg ±140 · 80kg ±160 · 90kg ±180 · 100kg ±210</td></tr>
   <tr><td>Kalori stepper 15 minit</td><td>Jadual 10 minit × 1.5 (anggaran)</td></tr>
+  <tr><td>110kg (10 minit)</td><td>±230 (disambung daripada jadual rujukan, anggaran)</td></tr>
   <tr><td>55–115kg (10 minit)</td><td>Disambung ~2.0–2.1 kal/kg: 110 · 130 · 150 · 170 · 190 · 220 · 240 (anggaran)</td></tr>
+  <tr><td>55–115kg (15 minit)</td><td>Jadual 10 minit × 1.5: 165 · 195 · 225 · 255 · 285 · 330 · 360 (anggaran)</td></tr>
+  <tr><td>Afterburn (EPOC)</td><td>Badan terus bakar kalori lepas senaman; intensiti tinggi tambah <b>±6–15%</b> kalori sesi senaman; rentak santai kesan kecil (ACE, Cleveland Clinic, Børsheim &amp; Bahr 2003). Tiada angka besar atas skrin.</td></tr>
   <tr><td>Briskwalk 10 minit</td><td>MET 4.8 (2024 Adult Compendium) → 42/50/59/67/76/84 kal (50–100kg)</td></tr>
   <tr><td>Berat stepper</td><td>5.90kg (footage penimbang)</td></tr>
   <tr><td>Otot dilatih</td><td>Quadriceps, hamstring, glutes &amp; betis; core untuk imbangan; bahu &amp; lengan bila guna tali resistance (Well+Good, Chron, Women's Health, Peloton)</td></tr>
 </table>
 
+<div class="page"></div>
 <h2>11. Senarai footage dalam folder</h2>
 <table>
   <tr><th style="width:38%">Fail</th><th>Isi</th><th style="width:16%">Bunyi</th></tr>
@@ -275,6 +284,7 @@
   <li>☐ 1080×1920, 60fps, tiada muzik latar; ≤70MB (A/B) atau kualiti asal (C)</li>
   <li>☐ (VO) Caption diluluskan; VO selari dengan asal (beza paras &lt;0.5 dB)</li>
   <li>☐ A/B: headline 100px, sub-headline 47px, caption 40px di y=1450px, <b>tiada tulisan &gt;100px</b></li>
+  <li>☐ B: contoh gambar diluluskan; kualiti asal (CRF 14); infografik 90%; CTA pill kuning bawah kiri</li>
   <li>☐ C: headline 75px, sub-headline 40px, pills 30px di y=480px; tiada tulisan &gt;75px; video &amp; audio asal tak diubah</li>
   <li>☐ C: infografik pada scene berkaitan (tiada pills serentak); SFX hanya jika diminta &amp; jauh lebih perlahan</li>
   <li>☐ C: contoh gambar dihantar &amp; diluluskan sebelum render; link GitHub disemak boleh dimuat turun</li>
@@ -284,6 +294,7 @@
   <li>☐ Teks tambahan (bukan dari brief) disenaraikan kepada pengguna</li>
 </ul>
 
+<div class="page"></div>
 <h2>13. Templat brief (salin &amp; isi)</h2>
 <div class="two">
 <div>
@@ -315,12 +326,15 @@ Mini hook (pilihan): …
 Education:
  1. … (durasi, cth. 10 saat)
  2. …
+Tips: …
 USP: …
-CTA: …
+Harga tengah promo! Rugi tak grab.
+CTA: Checkout di beg kuning
 
 Gunakan updated format.
 (Pilihan) Terus mula dengan …
-(Pilihan) Infografik kurangkan X%</pre>
+(Pilihan) Infografik kurangkan X%
+Tunjuk contoh gambar sebelum render</pre>
 </div>
 </div>
 <p class="k">C · Video siap (overlay sahaja)</p>
@@ -334,6 +348,6 @@ Tunjukkan contoh gambar sebelum render.
 (Pilihan) Tambah motion graphic / sound effect.
 (Pilihan) Saiz tulisan: headline …px, sub headline …px, pills …px</pre>
 
-<div class="footer">Format Edit Video V-Stepper · disusun daripada Task 1–27 · fail sumber projek: STYLE.md, scripts/ (footage_gain.py, render_70mb.sh, gen*.py)</div>
+<div class="footer">Format Edit Video V-Stepper · disusun daripada Task 1–29 · fail sumber projek: STYLE.md, scripts/ (footage_gain.py, render_70mb.sh, gen*.py)</div>
 </body>
 </html>
