@@ -7,6 +7,10 @@ Rujukan tetap untuk setiap video baru. Kemas kini terakhir: selepas Task 27.
 - **Saiz fail ≤70MB**: render dengan `scripts/render_70mb.sh` (bitrate ikut durasi; kalau masih lebih, encode semula 2-pass, audio tak disentuh).
 - **Tiada muzik latar.**
 
+- **Mulai Task 28 (Format B): ikut kualiti video asal** — render CRF 14, 60fps, tiada had 70MB (~15–21 Mbps, setara footage 12.7–16.4 Mbps).
+- **CTA Format B (mulai Task 28): pill kuning sahaja** "CHECKOUT DI BEG KUNING" (47px, ikon beg) di **bawah kiri** (y≈1430px, x=40px) + anak panah kuning ke bawah; tiada kad putih.
+- Infografik Format B (jadual kalori, rajah otot, graf afterburn) pada **90%**.
+
 ## Bunyi
 - **Voiceover asal tidak diubah** (volume 100%, tiada potongan).
 - **Bunyi asal footage: setiap klip diselaraskan ke −57 LUFS**, atau 27 dB di bawah VO kalau VO bukan sekitar −30 LUFS.
