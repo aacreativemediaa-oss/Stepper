@@ -98,6 +98,7 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
   - Pills kekal di y=480px (bertindan 552px), masa & kedudukan elemen tidak berubah.
   - Hook: chip ✗ "KESILAPAN…" → headline 2 baris (baris 1 hijau neon, baris 2 putih + gegar) → sub-headline atas blok pink.
   - Infografik baru Task 31: kad **KARDIO VS STEPPER** (kiri BINA STAMINA, kanan TRIM BUNCIT + RESISTANCE), **TOTAL BODY WORKOUT** (LENGAN/PERUT/PEHA + "BEKERJA SERENTAK"), **DIGITAL COUNTER** (JUMLAH STEPS, KALORI BURN), **HARGA TENGAH MURAH!** + cop.
+  - **Mulai Task 32:** kad infografik pendek (cth. DIGITAL COUNTER) — background hitam **ikut lebar isi** (fit-content, padding ±30px kiri/kanan), bukan lebar penuh.
   - Penutup: 2 pills bertindan ("SERIUS NAK FIT…?" + "GRAB CEPAT DI BEG KUNING!" kuning).
 - Brief terkini (Task 26–31): hanya headline hook + infografik/pills; motion graphics & SFX hanya bila diminta.
 - Kuota Git LFS ±1GB: padam video lama dari final/ selepas dimuat turun (Task 20–26 dipadam selepas Task 27). Fail dipadam masih dikira dalam kuota storan (sejarah repo).
