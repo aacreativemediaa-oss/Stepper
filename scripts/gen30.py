@@ -36,7 +36,7 @@ head += '''      .tipbadge { display: inline-block; font-family: var(--font-ui);
       #stars svg { position: absolute; width: 70px; height: 70px; }
 '''
 
-T = dict(e1=4.5, e2=12.5, e3=19.5, tip=19.5, kd=24.5, ctr=28.5, pr=32.0, cta=35.5, end=40.0)   # kd = USP ringan
+T = dict(e1=5.5, e2=13.5, e3=20.5, tip=20.5, kd=25.5, ctr=29.5, pr=33.0, cta=36.5, end=41.0)   # hook +1s (permintaan pengguna)   # kd = USP ringan
 
 # ---------- infografik 1: jadual kalori 10 minit (rujukan pengguna; 110kg disambung, anggaran)
 KG = [60, 70, 80, 90, 100, 110]
@@ -273,14 +273,14 @@ open(S + '/template30.html', 'w').write(t)
 src = open(S + '/build19.py').read()
 src = src.replace('TOTAL = 44.0', f'TOTAL = {end}')
 src, n = re.subn(r'CUTS = \[.*?\nMUTED = \{"f5"\}', '''CUTS = [  # (start, end, file, media_start)
-    (0.0, 4.5, "f8", 4.0),     # HOOK: trek luar, topi (berjalan)
-    (4.5, 12.5, "f6", 6.0),    # EDU1 kalori 10,000 langkah: trek luar, tali (muted: ada muzik)
-    (12.5, 19.5, "f2", 7.0),   # EDU2 otot: depan TV, dumbbell
-    (19.5, 24.5, "f14", 7.0),  # TIPS kasut dalam rumah: ruang tamu
-    (24.5, 28.5, "f16", 2.9),  # USP ringan: timbang 5.9kg
-    (28.5, 32.0, "f5", 69.5),  # USP digital counter: tekan counter (muted: ada muzik)
-    (32.0, 35.5, "f1", 8.0),   # PROMO: depan TV
-    (35.5, TOTAL, "f9", 5.0),  # CTA: bilik putih, tali
+    (0.0, 5.5, "f8", 4.0),     # HOOK: trek luar, topi (berjalan)
+    (5.5, 13.5, "f6", 6.0),    # EDU1 kalori 10,000 langkah: trek luar, tali (muted: ada muzik)
+    (13.5, 20.5, "f2", 7.0),   # EDU2 otot: depan TV, dumbbell
+    (20.5, 25.5, "f14", 7.0),  # TIPS kasut dalam rumah: ruang tamu
+    (25.5, 29.5, "f16", 2.9),  # USP ringan: timbang 5.9kg
+    (29.5, 33.0, "f5", 69.5),  # USP digital counter: tekan counter (muted: ada muzik)
+    (33.0, 36.5, "f1", 8.0),   # PROMO: depan TV
+    (36.5, TOTAL, "f9", 5.0),  # CTA: bilik putih, tali
 ]
 MUTED = {"f5", "f6"}''', src, flags=re.S); assert n == 1
 sfx = ['(0.05, "whoosh", 0.35)', '(0.35, "pop", 0.4)'] + [f'({0.7+j*0.45:.2f}, "tick", 0.5)' for j in range(4)] + ['(2.42, "impact", 0.55)', '(2.50, "ding", 0.3)', '(2.60, "swoosh", 0.35)', '(3.00, "pop", 0.4)']
