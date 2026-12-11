@@ -44,7 +44,7 @@
 <body>
 
 <div class="cover">
-  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 29</div>
+  <div class="tag">RUJUKAN TETAP · KEMAS KINI SELEPAS TASK 31</div>
   <h1>FORMAT EDIT VIDEO<br>V-STEPPER</h1>
   <div class="sub">Format lengkap untuk menghasilkan video iklan V-Stepper dengan Hyperframes — untuk video <b>ada voiceover (VO)</b>, <b>tanpa voiceover</b>, dan <b>video siap (overlay sahaja)</b>.</div>
   <div class="bar"></div>
@@ -203,13 +203,17 @@
   <tr><td>Resolusi / fps</td><td>1080×1920, <b>60fps</b>. Kalau sumber 30fps, tetap render 60fps (frame asal diulang; grafik lebih licin) — atau 30fps jika diminta.</td></tr>
   <tr><td>Penghantaran</td><td><b>Link GitHub</b> untuk muat turun: video disimpan dengan Git LFS dalam folder <span class="mono">final/</span> (repo public). Link terus: <span class="mono">media.githubusercontent.com/media/…/final/&lt;fail&gt;.mp4</span></td></tr>
 </table>
-<h3>Saiz tulisan (Format C)</h3>
+<h3>Saiz tulisan (Format C) — mulai Task 31: semua tulisan −10%, paling besar 68px</h3>
 <table>
   <tr><th style="width:42%">Tulisan</th><th style="width:16%">Saiz</th><th>Nota</th></tr>
-  <tr><td>Headline hook</td><td><b>75px</b></td><td>2 baris, baris 1 hijau neon, baris 2 putih; stroke hitam 6px</td></tr>
-  <tr><td>Sub-headline</td><td><b>40px</b></td><td>Atas blok pink condong; muncul bila VO sebut ayat tu</td></tr>
-  <tr><td>Pills</td><td><b>30px</b></td><td>Montserrat Black (mulai Task 24; Task 20–23 = 35px)</td></tr>
-  <tr><td>Chip atas headline</td><td>30px</td><td>Cth. "TAHUN 2027 NI!", "RAYA PUN NAK DEKAT!"</td></tr>
+  <tr><td>Headline hook</td><td><b>68px</b></td><td>2 baris, baris 1 hijau neon, baris 2 putih + gegar; stroke hitam (dulu 75px)</td></tr>
+  <tr><td>Sub-headline</td><td><b>36px</b></td><td>Atas blok pink condong; muncul bila VO sebut ayat tu (dulu 40px)</td></tr>
+  <tr><td>Pills</td><td><b>27px</b></td><td>Montserrat Black (dulu 30px; Task 20–23 = 35px)</td></tr>
+  <tr><td>Chip atas headline</td><td><b>27px</b></td><td>Cth. "✗ KESILAPAN NAK TRIM GELEBEH", "TAHUN 2027 NI!"</td></tr>
+  <tr><td>Tajuk infografik</td><td><b>40px</b></td><td>Cth. "KARDIO VS STEPPER", "TOTAL BODY WORKOUT"</td></tr>
+  <tr><td>Tag harga ("MURAH!")</td><td><b>68px</b></td><td>Tag kuning; cop "RUGI TAK GRAB!" <b>49px</b></td></tr>
+  <tr><td>Tajuk kad counter</td><td><b>58px</b></td><td>"DIGITAL COUNTER"</td></tr>
+  <tr><td>Pill dalam infografik</td><td><b>24px</b></td><td>Label kecil lain (DEPAN/BELAKANG, KARDIO/STEPPER) = saiz lama × 0.9</td></tr>
 </table>
 <h3>Susun atur &amp; isi</h3>
 <ul>
@@ -218,12 +222,12 @@
       <tr><th style="width:45%">VO sebut…</th><th>Infografik</th></tr>
       <tr><td>Otot, total body workout, lengan sampai kaki</td><td>Rajah otot (depan &amp; belakang)</td></tr>
       <tr><td>Kalori terbakar ikut minit / berat badan</td><td>Jadual kalori (baris satu per satu)</td></tr>
-      <tr><td>Stepper vs jogging / briskwalk / gym</td><td>Kad perbandingan VS</td></tr>
-      <tr><td>Digital counter</td><td>Kad counter ✓STEPS ✓MASA ✓KALORI (skrin tulis "STEPS" — tiada nombor palsu)</td></tr>
+      <tr><td>Stepper vs jogging / briskwalk / gym / kardio</td><td>Kad perbandingan VS (cth. KARDIO: BINA STAMINA vs STEPPER: TRIM BUNCIT + RESISTANCE)</td></tr>
+      <tr><td>Digital counter</td><td>Kad counter ✓STEPS ✓MASA ✓KALORI (atau ikut VO, cth. ✓JUMLAH STEPS ✓KALORI BURN) (skrin tulis "STEPS" — tiada nombor palsu)</td></tr>
       <tr><td>Harga promo</td><td>Tag harga</td></tr>
     </table></li>
   <li><b>Hook</b> (0–5/6s, sehingga potongan pertama): chip + headline 2 baris + sub-headline. Diambil daripada ayat pembukaan VO.</li>
-  <li><b>Pills</b> (scene tanpa infografik): <b>30px</b> di <b>y = 480px</b> (mulai Task 24), bertindan di <b>552px</b> dan <b>624px</b> bila ayat bersambung. Hilang bila ayat seterusnya bermula.</li>
+  <li><b>Pills</b> (scene tanpa infografik): <b>27px</b> (mulai Task 31) di <b>y = 480px</b> (mulai Task 24), bertindan di <b>552px</b> dan <b>624px</b> bila ayat bersambung. Hilang bila ayat seterusnya bermula.</li>
   <li>Warna pill ikut makna: hijau = manfaat/✓, kuning = masa/harga/CTA, pink = kalori, merah = ✗ / rugi, putih = sokongan.</li>
   <li><b>Motion graphics</b> (hanya bila diminta): titisan peluh (bakar kalori / berpeluh), kilauan bintang (promo), anak panah kuning ke bawah (CTA beg kuning).</li>
   <li><b>Sound effect</b> (hanya bila diminta dalam brief): pop setiap pill, impact pada hook, cha-ching pada promo, ding pada CTA — <b>jauh lebih perlahan daripada audio asal</b> (~24–26 dB di bawah).</li>
@@ -285,7 +289,7 @@
   <li>☐ (VO) Caption diluluskan; VO selari dengan asal (beza paras &lt;0.5 dB)</li>
   <li>☐ A/B: headline 100px, sub-headline 47px, caption 40px di y=1450px, <b>tiada tulisan &gt;100px</b></li>
   <li>☐ B: contoh gambar diluluskan; kualiti asal (CRF 14); infografik 90%; CTA pill kuning bawah kiri</li>
-  <li>☐ C: headline 75px, sub-headline 40px, pills 30px di y=480px; tiada tulisan &gt;75px; video &amp; audio asal tak diubah</li>
+  <li>☐ C: headline 68px, sub-headline 36px, pills 27px di y=480px; tiada tulisan &gt;68px; video &amp; audio asal tak diubah</li>
   <li>☐ C: infografik pada scene berkaitan (tiada pills serentak); SFX hanya jika diminta &amp; jauh lebih perlahan</li>
   <li>☐ C: contoh gambar dihantar &amp; diluluskan sebelum render; link GitHub disemak boleh dimuat turun</li>
   <li>☐ Tiada tulisan terkeluar dari skrin / bertindih dengan grafik lain</li>
