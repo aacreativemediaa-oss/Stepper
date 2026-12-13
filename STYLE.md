@@ -55,6 +55,11 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
 - Overlay: vignette + bar progres pink→hijau di atas.
 - **Tiada nombor atau data palsu.** Angka hanya dari VO, brief atau footage; anggaran ditanda "*Anggaran".
 
+## Format B — nota Task 33–34
+- Klip baru dalam folder Drive (Task 33): f20 = video_20260531_203357 (close-up kaki stepper di luar), f21 = video_20260602_171954 (badan penuh stepper di luar, tali) — dimute (ada muzik).
+- CTA tanpa "beg kuning" dalam brief → **kad putih** (soalan pink + headline), cth. Task 34 "NAK HENSEM TIME RAYA NANTI? / START STEPPER SEKARANG!" + hiasan raya (ketupat).
+- Task 34: pengguna minta tulisan dikecilkan 10% dua kali (×0.81, maks 81px) dan infografik 80%. Kalau pengguna ulang permintaan ini, jadikan saiz baru standard Format B.
+
 ## Dua jenis video
 - **A. Ada voiceover:** transkrip → **draf caption dihantar untuk disemak, tunggu "ok"** → grafik ikut masa VO.
 - **B. Tiada voiceover (ikut brief):** Hook / Mini hook / Education / USP / CTA sebagai teks motion graphics; setiap mesej ≥2.5–3 saat (atau ikut durasi yang diminta).
