@@ -105,5 +105,6 @@ Saiz lama (Task 4–13): headline 150px, sub headline 70px, caption 65px → 60p
   - Infografik baru Task 31: kad **KARDIO VS STEPPER** (kiri BINA STAMINA, kanan TRIM BUNCIT + RESISTANCE), **TOTAL BODY WORKOUT** (LENGAN/PERUT/PEHA + "BEKERJA SERENTAK"), **DIGITAL COUNTER** (JUMLAH STEPS, KALORI BURN), **HARGA TENGAH MURAH!** + cop.
   - **Mulai Task 32:** kad infografik pendek (cth. DIGITAL COUNTER) — background hitam **ikut lebar isi** (fit-content, padding ±30px kiri/kanan), bukan lebar penuh.
   - Penutup: 2 pills bertindan ("SERIUS NAK FIT…?" + "GRAB CEPAT DI BEG KUNING!" kuning).
+- **Task 35 (permintaan pengguna):** semua tulisan Format C dikecilkan 10% lagi (headline 61px, sub 32px, pills 24px, tajuk infografik 36px), **hook diletak di tengah video** (menegak & melintang), dan **background semua tulisan opacity 50%** (pills, chip, sub-headline, tajuk, kad infografik, VS, tag harga, cop). Tulisan, border & ikon kekal 100%. Jika diulang, jadikan standard Format C.
 - Brief terkini (Task 26–31): hanya headline hook + infografik/pills; motion graphics & SFX hanya bila diminta.
 - Kuota Git LFS ±1GB: padam video lama dari final/ selepas dimuat turun (Task 20–26 dipadam selepas Task 27). Fail dipadam masih dikira dalam kuota storan (sejarah repo).
