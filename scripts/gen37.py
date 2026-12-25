@@ -162,7 +162,7 @@ html = f'''<!doctype html>
       .pill {{ display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; font-family: "Mont"; font-weight: 900;
                font-size: 30px; border: 4px solid #000; box-shadow: 0 8px 0 rgba(0,0,0,0.85); white-space: nowrap; }}
       .pill svg {{ width: 34px; height: 34px; flex: none; }}
-      #hook {{ position: absolute; left: 0; right: 0; top: 240px; text-align: center; }}
+      #hook {{ position: absolute; left: 0; right: 0; top: 380px; text-align: center; }}
       .hl {{ display: block; font-size: 75px; line-height: 0.95; -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 10px 0 #000; }}
       .sub {{ display: inline-block; margin-top: 16px; font-size: 40px; line-height: 1; padding: 7px 22px 3px; background: var(--pink); color: #fff; transform: rotate(-3deg); box-shadow: 0 10px 0 #000; }}
       .chip {{ display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-family: "Mont"; font-weight: 900; font-size: 30px; padding: 8px 20px;
@@ -176,7 +176,7 @@ html = f'''<!doctype html>
       <video class="clip bg" id="v0" src="assets/video/src.mp4" muted playsinline data-start="0" data-duration="{TOTAL}" data-media-start="0" data-track-index="1"></video>
       <audio id="orig" src="assets/orig.wav" data-start="0" data-duration="{TOTAL}" data-volume="1" data-track-index="2"></audio>
 
-      <!-- HOOK: atas, bawah safe zone TikTok (top 240px) -->
+      <!-- HOOK: atas, diturunkan sedikit (top 380px) -->
       <div id="hook" class="clip" data-start="0" data-duration="6.84" data-track-index="10">
         <div><span class="chip" id="hc">JOGGING TAPI TAK KURUS?</span></div>
         <span class="hl" id="h1" style="color:var(--lime)">DAH JOGGING SETIAP HARI</span>
