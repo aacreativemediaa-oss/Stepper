@@ -1,6 +1,6 @@
 """Task 38 (Format B, satu video tanpa VO): Hook "2027 azam nak badan cantik sebelum raya" (gaya rujukan pengguna:
 Anton, putih + kuning, garis hitam, tanpa background); Edu kalori 10 minit ikut berat, otot; Tips konsisten setiap hari;
-penutup kad putih. Derived from gen34 (tulisan x0.81, infografik 80%)."""
+penutup tulisan sahaja (tanpa background & frame). Derived from gen34 (tulisan x0.81, infografik 80%)."""
 import os, re
 S = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.environ.get('OUTDIR', S)
@@ -35,10 +35,13 @@ head += '''      .tipbadge { display: inline-block; font-family: var(--font-ui);
       .day .bx svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       .streak { display: inline-block; margin-top: 18px; font-family: var(--font-ui); font-weight: 900; font-size: 30px; color: #000; background: var(--lime);
                 padding: 8px 22px; border-radius: 999px; border: 4px solid #000; box-shadow: 0 7px 0 #000; }
-      #cta .card { display: inline-block; padding: 30px 50px 34px; border-radius: 36px; background: #fff; color: #000; border: 6px solid #000; box-shadow: 0 18px 0 #000; }
-      #cta .card .a { font-family: var(--font-ui); font-weight: 900; font-size: 40px; color: var(--pink); letter-spacing: 0.04em; }
-      #cta .card .b { font-family: var(--font-display); font-size: 100px; line-height: 0.95; margin-top: 8px; }
-      #cta .card .b span { color: var(--pink); }
+      /* penutup: tulisan sahaja (tanpa background putih & frame), gaya sama dengan hook */
+      #cta .card { display: inline-block; padding: 0; background: none; border: 0; box-shadow: none; }
+      #cta .card .a { font-family: var(--font-ui); font-weight: 900; font-size: 44px; color: var(--pink); letter-spacing: 0.04em;
+                      -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 5px 6px rgba(0,0,0,0.55); }
+      #cta .card .b { font-family: var(--font-display); font-size: 120px; line-height: 0.95; margin-top: 10px; color: #fff;
+                      -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 6px 8px rgba(0,0,0,0.55); }
+      #cta .card .b span { color: #ffe81a; }
 '''
 
 # babak (ikut potongan asal video): 0-6.19 depan TV | 6.19-10.45 atas stepper | 10.45-16.23 belakang, tali | 16.23-18.69 bateri counter
@@ -101,7 +104,7 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
         <div><span class="blk pink" id="tb2" style="font-size:62px">UNTUK RESULT LEBIH BERKESAN!</span></div>
       </div>
 
-      <!-- PENUTUP: kad putih (tiada CTA dalam brief) -->
+      <!-- PENUTUP: tulisan sahaja, tanpa background & frame (tiada CTA dalam brief) -->
       <div id="cta" class="g clip" {D(cd, end)} data-track-index="10" style="top:300px">
         <div class="card" id="ctacard"><div class="a" id="ctaa">NAK BADAN CANTIK SEBELUM RAYA?</div><div class="b" id="ctab">START <span>10 MINIT</span><br>SEHARI!</div></div>
       </div>
