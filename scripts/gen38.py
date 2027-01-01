@@ -58,11 +58,10 @@ week = ''.join(f'<div class="day"><div class="dn">{d}</div><div class="bx" id="d
 e1, e2, tp, cd, end = (T[x] for x in ['e1', 'e2', 'tip', 'cta', 'end'])
 D = lambda a, b, off=0.05: f'data-start="{a+off:.2f}" data-duration="{b-a-off:.2f}"'
 
-html = f'''      <!-- HOOK: gaya rujukan pengguna -->
+html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
       <div id="hook" class="g clip" data-start="0" data-duration="{e1:.2f}" data-track-index="10" style="top:380px">
-        <span class="hk" id="hk1"><span class="y">2027</span> AZAM NAK</span>
-        <span class="hk y" id="hk2" style="color:#ffe81a">BADAN CANTIK</span>
-        <span class="hk" id="hk3">SEBELUM <span class="y">RAYA</span></span>
+        <span class="hk" id="hk1"><span class="y">2027</span> AZAM NAK BADAN</span>
+        <span class="hk" id="hk2"><span class="y">CANTIK</span> SEBELUM <span class="y">RAYA</span></span>
       </div>
 
       <!-- EDU 1: kalori 10 minit -->
@@ -117,8 +116,7 @@ js = f'''      // infografik 80%
       // hook
       tl.fromTo("#hk1", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, 0.10);
       tl.fromTo("#hk2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, 0.70);
-      tl.fromTo("#hk3", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, 1.30);
-      tl.to("#root", {{ keyframes: {{ x: [0, -12, 10, -6, 0] }}, duration: 0.22 }}, 1.45);
+      tl.to("#root", {{ keyframes: {{ x: [0, -12, 10, -6, 0] }}, duration: 0.22 }}, 0.85);
       tl.to("#hk2", {{ scale: 1.05, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }}, 2.0);
 
       // edu 1 kalori
@@ -199,7 +197,7 @@ src, n = re.subn(r'CUTS = \[.*?\nMUTED = \{"f5"\}', '''CUTS = [  # (start, end, 
     (23.76, TOTAL, "src", 23.76), # PENUTUP: kaki + dumbbell
 ]
 MUTED = set()''', src, flags=re.S); assert n == 1
-sfx = ['(0.10, "impact", 0.45)', '(0.70, "impact", 0.45)', '(1.30, "impact", 0.55)', '(1.45, "whoosh", 0.3)']
+sfx = ['(0.10, "impact", 0.45)', '(0.70, "impact", 0.55)', '(0.85, "whoosh", 0.3)']
 for s0 in (e1, e2, tp, cd):
     sfx += [f'({s0:.2f}, "whoosh", 0.35)', f'({s0+0.05:.2f}, "pop", 0.4)']
 sfx += [f'({e1+0.6+j*0.7:.2f}, "pop", 0.3)' for j in range(6)] + [f'({e1+5.0:.2f}, "impact", 0.45)', f'({e1+5.1:.2f}, "ding", 0.3)']

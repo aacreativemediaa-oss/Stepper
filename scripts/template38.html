@@ -187,11 +187,10 @@
       {{SFX}}
       <div id="vignette" class="layer"></div>
 
-      <!-- HOOK: gaya rujukan pengguna -->
+      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
       <div id="hook" class="g clip" data-start="0" data-duration="4.20" data-track-index="10" style="top:380px">
-        <span class="hk" id="hk1"><span class="y">2027</span> AZAM NAK</span>
-        <span class="hk y" id="hk2" style="color:#ffe81a">BADAN CANTIK</span>
-        <span class="hk" id="hk3">SEBELUM <span class="y">RAYA</span></span>
+        <span class="hk" id="hk1"><span class="y">2027</span> AZAM NAK BADAN</span>
+        <span class="hk" id="hk2"><span class="y">CANTIK</span> SEBELUM <span class="y">RAYA</span></span>
       </div>
 
       <!-- EDU 1: kalori 10 minit -->
@@ -265,8 +264,7 @@
       // hook
       tl.fromTo("#hk1", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.10);
       tl.fromTo("#hk2", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.70);
-      tl.fromTo("#hk3", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 1.30);
-      tl.to("#root", { keyframes: { x: [0, -12, 10, -6, 0] }, duration: 0.22 }, 1.45);
+      tl.to("#root", { keyframes: { x: [0, -12, 10, -6, 0] }, duration: 0.22 }, 0.85);
       tl.to("#hk2", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, 2.0);
 
       // edu 1 kalori
