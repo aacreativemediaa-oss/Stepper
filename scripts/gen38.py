@@ -106,7 +106,7 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
 
       <!-- PENUTUP: tulisan sahaja, tanpa background & frame (tiada CTA dalam brief) -->
       <div id="cta" class="g clip" {D(cd, end)} data-track-index="10" style="top:300px">
-        <div class="card" id="ctacard"><div class="a" id="ctaa">NAK BADAN CANTIK SEBELUM RAYA?</div><div class="b" id="ctab">START <span>10 MINIT</span><br>SEHARI!</div></div>
+        <div class="card" id="ctacard"><div class="a" id="ctaa">NAK BADAN KEMAS SEBELUM RAYA?</div><div class="b" id="ctab">START <span>10 MINIT</span><br>SEHARI!</div></div>
       </div>
 '''
 rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.7:.2f});
