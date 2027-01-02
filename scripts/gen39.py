@@ -93,7 +93,7 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
         {rows}
         <div class="note" id="e1n">*Anggaran. Bergantung pada kelajuan &amp; intensiti langkah.</div>
       </div>
-      <div id="e1c" class="g clip" {D(e1, e2, 4.8)} data-track-index="12" style="top:1085px">
+      <div id="e1c" class="g clip" {D(e1, e2, 2.5)} data-track-index="12" style="top:1085px">
         <span class="blk pink" id="e1x" style="font-size:47px">LAGI BERAT BADAN, LAGI BANYAK KALORI!</span>
       </div>
 
@@ -149,8 +149,8 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
         <span class="hk" id="ct2" style="font-size:82px">BOLEH TERUS <span class="y">WORKOUT!</span></span>
       </div>
 '''
-rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.65:.2f});
-      tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.75+i*0.65:.2f});''' for i in range(6))
+rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, {e1+0.25:.2f});
+      tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.45:.2f});''' for i in range(6))
 js = f'''      // infografik 80%
       tl.set(["#e1", "#e2", "#spc"], {{ scale: 0.8, transformOrigin: "50% 0%" }}, 0);
       // hook
@@ -166,10 +166,10 @@ js = f'''      // infografik 80%
       tl.fromTo("#e1h", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {e1+0.05:.2f});
       tl.fromTo("#e1", {{ y: 400, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {e1+0.2:.2f});
 {rjs}
-      tl.to("#r5", {{ scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {e1+4.5:.2f});
+      tl.to("#r5", {{ scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {e1+1.6:.2f});
       tl.fromTo("#e1n", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {e1+0.8:.2f});
-      tl.fromTo("#e1x", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {e1+4.9:.2f});
-      tl.to("#root", {{ keyframes: {{ x: [0, 12, -10, 6, 0] }}, duration: 0.22 }}, {e1+5.0:.2f});
+      tl.fromTo("#e1x", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {e1+2.6:.2f});
+      tl.to("#root", {{ keyframes: {{ x: [0, 12, -10, 6, 0] }}, duration: 0.22 }}, {e1+2.7:.2f});
 
       // edu 2 otot
       tl.fromTo("#e2h", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {e2+0.05:.2f});
@@ -264,7 +264,7 @@ MUTED = set()''', src, flags=re.S); assert n == 1
 sfx = ['(0.10, "impact", 0.45)', '(0.70, "impact", 0.55)', '(0.85, "whoosh", 0.3)']
 for s0 in (e1, e2, kd, c, sp, tp):
     sfx += [f'({s0:.2f}, "whoosh", 0.35)', f'({s0+0.05:.2f}, "pop", 0.4)']
-sfx += [f'({e1+0.6+j*0.65:.2f}, "pop", 0.3)' for j in range(6)] + [f'({e1+4.9:.2f}, "impact", 0.45)', f'({e1+5.0:.2f}, "ding", 0.3)']
+sfx += [f'({e1+0.4:.2f}, "swoosh", 0.35)', f'({e1+0.8:.2f}, "pop", 0.4)'] + [f'({e1+2.6:.2f}, "impact", 0.45)', f'({e1+2.7:.2f}, "ding", 0.3)']
 sfx += [f'({e2+0.7:.2f}, "riser", 0.25)'] + [f'({e2+1.0+j*0.4:.2f}, "pop", 0.3)' for j in range(5)]
 sfx += [f'({kd+0.7:.2f}, "impact", 0.45)', f'({kd+3.3:.2f}, "swoosh", 0.3)', f'({kd+3.55:.2f}, "ding", 0.3)', f'({c+0.35:.2f}, "ding", 0.3)'] + [f'({c+1.2+j*0.4:.2f}, "pop", 0.35)' for j in range(3)]
 sfx += [f'({sp+0.7:.2f}, "swoosh", 0.3)', f'({sp+1.4:.2f}, "pop", 0.4)', f'({sp+1.8:.2f}, "ding", 0.3)', f'({sp+2.3:.2f}, "pop", 0.35)', f'({sp+2.8:.2f}, "pop", 0.35)']
