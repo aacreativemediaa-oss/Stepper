@@ -1,5 +1,6 @@
 """Task 39 (Format B, satu video tanpa VO): Hook "Berapa kalori terbakar buat V-Stepper?"; Edu kalori 10 minit ikut berat, otot;
-USP berat tak sampai 6kg, digital counter, jimat ruang; Tips konsisten setiap hari (jadi penutup). Derived from gen38."""
+tips konsisten;
+USP berat tak sampai 6kg, digital counter, jimat ruang; penutup "sampai stepper, boleh terus workout". Overlay ikut scene (permintaan pengguna). Derived from gen38."""
 import os, re
 S = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.environ.get('OUTDIR', S)
@@ -46,17 +47,13 @@ head += '''      .tipbadge { display: inline-block; font-family: var(--font-ui);
 
 # babak asal: 0-7.01 dumbbell | 7.01-13.01 luar, tali | 13.01-21.17 atas penimbang (5.9kg) | 21.17-26.17 counter
 # | 26.17-32.13 depan TV | 32.13-35.93 unboxing
-T = dict(e1=2.9, e2=8.7, wt=14.6, ctr=21.17, sp=26.17, tip=32.13, end=35.90)
+T = dict(e1=1.7, e2=7.01, wt=13.01, ctr=21.17, sp=26.17, tip=32.13, end=35.90)
 
 # ---------- infografik 1: jadual kalori 10 minit (jadual rujukan pengguna 10 minit)
 KG = [60, 70, 80, 90, 100, 110]
 KC = [120, 140, 160, 180, 210, 230]
 rows = ''.join(f'<div class="krow{" top" if k == 110 else ""}" id="r{i}"><span class="kg">{k}KG</span><span class="bar"><i id="b{i}" style="width:{c/230*100:.1f}%"></i></span>'
                f'<span class="v">±{c}<small>KAL</small></span></div>' for i, (k, c) in enumerate(zip(KG, KC)))
-
-TICK = '<svg viewBox="0 0 92 92" class="tk"><path d="M22 48 L40 66 L72 28" fill="none" stroke="#c6ff00" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-DAYS = ['ISN', 'SEL', 'RAB', 'KHA', 'JUM', 'SAB', 'AHD']
-week = ''.join(f'<div class="day"><div class="dn">{d}</div><div class="bx" id="dx{i}">{TICK.replace("class=\"tk\"", f"class=\"tk\" id=\"tk{i}\"")}</div></div>' for i, d in enumerate(DAYS))
 
 e1, e2, kd, c, sp, tp, end = (T[x] for x in ['e1', 'e2', 'wt', 'ctr', 'sp', 'tip', 'end'])
 ctr = timed(block(t16, 'ctr'), c + 0.05, sp - c - 0.05).replace('MULTIFUNCTION<br>COUNTER', 'DIGITAL<br>COUNTER')
@@ -74,27 +71,27 @@ SPACE = '''<svg id="space" viewBox="0 0 860 360">
 D = lambda a, b, off=0.05: f'data-start="{a+off:.2f}" data-duration="{b-a-off:.2f}"'
 
 html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
-      <div id="hook" class="g clip" data-start="0" data-duration="{e1:.2f}" data-track-index="10" style="top:380px">
+      <div id="hook" class="g clip" data-start="0" data-duration="{e2:.2f}" data-track-index="10" style="top:380px">
         <span class="hk" id="hk1">BERAPA <span class="y">KALORI</span> TERBAKAR</span>
         <span class="hk" id="hk2">BUAT <span class="y">V-STEPPER?</span></span>
       </div>
 
       <!-- EDU 1: kalori 10 minit -->
-      <div id="e1t" class="g clip" {D(e1, e2)} data-track-index="10" style="top:200px">
-        <span class="blk" id="e1h" style="font-size:47px">① KALORI TERBAKAR DALAM 10 MINIT</span>
+      <div id="e1t" class="g clip" {D(e1, e2)} data-track-index="13" style="top:375px">
+        <span class="blk" id="e1h" style="font-size:47px">KALORI TERBAKAR 10 MINIT, IKUT BERAT</span>
       </div>
-      <div id="e1" class="g clip panel" {D(e1, e2, 0.2)} data-track-index="11" style="top:310px">
+      <div id="e1" class="g clip panel" {D(e1, e2, 0.2)} data-track-index="11" style="top:485px">
         <div class="khead"><span>BERAT</span><span style="color:var(--lime)">KALORI (10 MINIT)</span></div>
         {rows}
         <div class="note" id="e1n">*Anggaran. Bergantung pada kelajuan &amp; intensiti langkah.</div>
       </div>
-      <div id="e1c" class="g clip" {D(e1, e2, 4.1)} data-track-index="12" style="top:1130px">
+      <div id="e1c" class="g clip" {D(e1, e2, 3.3)} data-track-index="12" style="top:1085px">
         <span class="blk pink" id="e1x" style="font-size:47px">LAGI BERAT BADAN, LAGI BANYAK KALORI!</span>
       </div>
 
       <!-- EDU 2: otot -->
       <div id="e2t" class="g clip" {D(e2, kd)} data-track-index="10" style="top:200px">
-        <span class="blk" id="e2h" style="font-size:47px">② OTOT YANG DILATIH</span>
+        <span class="blk" id="e2h" style="font-size:47px">OTOT YANG BEKERJA</span>
       </div>
       <div id="e2" class="g clip panel" {D(e2, kd, 0.2)} data-track-index="11" style="top:310px">
         <div class="figs4">{fig(True, ['shoulders', 'arms', 'core', 'quads'], '#c6ff00', 'm1')}{fig(False, ['arms', 'glutes', 'hams', 'calves'], '#c6ff00', 'm2')}</div>
@@ -106,13 +103,20 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
         <div class="note" id="e2n">*Bila guna tali resistance / dumbbell. Sumber: Well+Good, Women's Health, Peloton.</div>
       </div>
 
+      <!-- TIPS: di bawah infografik otot -->
+      <div id="tip" class="g clip" {D(e2, kd, 2.4)} data-track-index="12" style="top:1130px">
+        <span class="tipbadge" id="tb">TIPS</span>
+        <span class="hk" id="tt" style="font-size:96px;margin-top:14px">KONSISTEN <span class="y">SETIAP HARI</span></span>
+        <span class="hk" id="tb2" style="font-size:62px;margin-top:8px">SEBELUM <span class="y">RAYA</span> NAMPAK PERUBAHAN <span class="y">KETARA!</span></span>
+      </div>
+
       <!-- USP 1: berat tak sampai 6kg (bacaan penimbang dalam video: 5.9kg) -->
       <div id="wt" class="g clip" {D(kd, c)} data-track-index="10" style="top:230px">
         <div class="cara" id="wc">RINGAN</div>
         <span class="mid" id="wa" style="font-size:76px">BERAT TAK SAMPAI</span>
         <span class="blk" id="wb" style="font-size:110px">6KG</span>
       </div>
-      <div id="u1ring" class="g clip" {D(kd, c, 1.6)} data-track-index="11" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="u1ring" class="g clip" {D(kd, c, 3.2)} data-track-index="11" style="left:0;top:0;width:1080px;height:1920px">
         <svg width="1080" height="1920" style="position:absolute;inset:0"><circle id="ring6" cx="735" cy="770" r="125" fill="none" stroke="#c6ff00" stroke-width="14"/></svg>
         <span class="blk yellow" id="kgtag" style="position:absolute;left:800px;top:590px;font-size:70px">5.9KG</span>
       </div>
@@ -130,53 +134,54 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
         <div class="note" id="spn">*Ilustrasi, bukan ikut skala sebenar.</div>
       </div>
 
-      <!-- TIPS (penutup): gaya tulisan sama dengan hook -->
-      <div id="tip" class="g clip" {D(tp, end)} data-track-index="10" style="top:220px">
-        <span class="tipbadge" id="tb">TIPS</span>
-        <span class="hk" id="tt" style="margin-top:16px">KONSISTEN <span class="y">SETIAP HARI</span></span>
-        <div class="week" id="wk" style="margin-top:20px">{week}</div>
-      </div>
-      <div id="tipb" class="g clip" {D(tp, end, 1.4)} data-track-index="11" style="top:1390px">
-        <span class="hk" id="tb2" style="font-size:80px">SEBELUM <span class="y">RAYA</span> NANTI<br>NAMPAK PERUBAHAN <span class="y">KETARA!</span></span>
+      <!-- PENUTUP: gaya tulisan sama dengan hook -->
+      <div id="cta" class="g clip" {D(tp, end)} data-track-index="10" style="top:380px">
+        <span class="hk" id="ct1">SAMPAI <span class="y">STEPPER</span></span>
+        <span class="hk" id="ct2">BOLEH TERUS <span class="y">WORKOUT!</span></span>
       </div>
 '''
-rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.55:.2f});
-      tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.75+i*0.55:.2f});''' for i in range(6))
-djs = '\n'.join(f'''      tl.fromTo("#tk{i}", {{ scale: 0, opacity: 0, transformOrigin: "50% 50%" }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }}, {tp+0.7+i*0.12:.2f});
-      tl.to("#dx{i}", {{ backgroundColor: "#1d3a10", duration: 0.15 }}, {tp+0.7+i*0.12:.2f});''' for i in range(7))
+rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.4:.2f});
+      tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.75+i*0.4:.2f});''' for i in range(6))
 js = f'''      // infografik 80%
       tl.set(["#e1", "#e2", "#spc"], {{ scale: 0.8, transformOrigin: "50% 0%" }}, 0);
-      tl.set("#wk", {{ scale: 0.8, transformOrigin: "50% 0%" }}, 0);
       // hook
       tl.fromTo("#hk1", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, 0.10);
       tl.fromTo("#hk2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, 0.70);
       tl.to("#root", {{ keyframes: {{ x: [0, -12, 10, -6, 0] }}, duration: 0.22 }}, 0.85);
-      tl.to("#hk2", {{ scale: 1.05, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }}, 2.0);
+      tl.to("#hk2", {{ scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }}, 1.05);
+
+      // hook naik ke atas bila jadual masuk
+      tl.to("#hook", {{ y: -200, duration: 0.35, ease: "power3.inOut" }}, {e1-0.1:.2f});
 
       // edu 1 kalori
       tl.fromTo("#e1h", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {e1+0.05:.2f});
       tl.fromTo("#e1", {{ y: 400, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {e1+0.2:.2f});
 {rjs}
-      tl.to("#r5", {{ scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {e1+3.9:.2f});
+      tl.to("#r5", {{ scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {e1+3.2:.2f});
       tl.fromTo("#e1n", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {e1+0.8:.2f});
-      tl.fromTo("#e1x", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {e1+4.2:.2f});
-      tl.to("#root", {{ keyframes: {{ x: [0, 12, -10, 6, 0] }}, duration: 0.22 }}, {e1+4.3:.2f});
+      tl.fromTo("#e1x", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {e1+3.4:.2f});
+      tl.to("#root", {{ keyframes: {{ x: [0, 12, -10, 6, 0] }}, duration: 0.22 }}, {e1+3.5:.2f});
 
       // edu 2 otot
       tl.fromTo("#e2h", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {e2+0.05:.2f});
       tl.fromTo("#e2", {{ y: 400, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {e2+0.2:.2f});
       tl.fromTo(["#m1 > *", "#m2 > *"], {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, stagger: 0.12 }}, {e2+0.7:.2f});
       tl.to(["#m1", "#m2"], {{ opacity: 0.55, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }}, {e2+2.0:.2f});
-      tl.fromTo(["#mp1", "#mp2", "#mp3", "#mp4", "#mp5"], {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.5 }}, {e2+1.2:.2f});
+      tl.fromTo(["#mp1", "#mp2", "#mp3", "#mp4", "#mp5"], {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.25 }}, {e2+0.9:.2f});
       tl.fromTo("#e2n", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {e2+0.8:.2f});
+
+      // tips
+      tl.fromTo("#tb", {{ scale: 0, rotation: -15 }}, {{ scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }}, {e2+2.45:.2f});
+      tl.fromTo("#tt", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {e2+2.65:.2f});
+      tl.fromTo("#tb2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {e2+3.2:.2f});
 
       // USP berat
       tl.fromTo("#wc", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.25 }}, {kd+0.1:.2f});
       tl.fromTo("#wa", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }}, {kd+0.25:.2f});
       tl.fromTo("#wb", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {kd+0.7:.2f});
-      tl.fromTo("#ring6", {{ scale: 2.5, opacity: 0, transformOrigin: "50% 50%" }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }}, {kd+1.7:.2f});
-      tl.to("#ring6", {{ scale: 1.08, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut", transformOrigin: "50% 50%" }}, {kd+2.1:.2f});
-      tl.fromTo("#kgtag", {{ scale: 0, rotation: 20 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.5)" }}, {kd+1.95:.2f});
+      tl.fromTo("#ring6", {{ scale: 2.5, opacity: 0, transformOrigin: "50% 50%" }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }}, {kd+3.3:.2f});
+      tl.to("#ring6", {{ scale: 1.08, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut", transformOrigin: "50% 50%" }}, {kd+3.7:.2f});
+      tl.fromTo("#kgtag", {{ scale: 0, rotation: 20 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.5)" }}, {kd+3.55:.2f});
 
       // USP counter
       tl.fromTo("#cc", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.25 }}, {c+0.1:.2f});
@@ -193,13 +198,10 @@ js = f'''      // infografik 80%
       tl.fromTo(["#sp1", "#sp2"], {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.5 }}, {sp+2.3:.2f});
       tl.fromTo("#spn", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {sp+1.0:.2f});
 
-      // tips / penutup
-      tl.fromTo("#tb", {{ scale: 0, rotation: -15 }}, {{ scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }}, {tp+0.05:.2f});
-      tl.fromTo("#tt", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+0.2:.2f});
-      tl.fromTo("#wk", {{ y: 200, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {tp+0.4:.2f});
-{djs}
-      tl.fromTo("#tb2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+1.5:.2f});
-      tl.to("#tb2", {{ scale: 1.04, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }}, {tp+1.9:.2f});
+      // penutup
+      tl.fromTo("#ct1", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+0.15:.2f});
+      tl.fromTo("#ct2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+0.75:.2f});
+      tl.to("#ct2", {{ scale: 1.05, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }}, {tp+1.2:.2f});
 '''
 body = f'''    </style>
   </head>
@@ -239,24 +241,25 @@ open(OUTDIR + '/template39.html', 'w').write(t)
 src = open(S + '/build34.py').read()
 src = src.replace('TOTAL = 40.5', f'TOTAL = {end}').replace('Task 34: text-driven', 'Task 39: text-driven (satu video sumber, potongan asal)')
 src, n = re.subn(r'CUTS = \[.*?\nMUTED = \{"f5"\}', '''CUTS = [  # (start, end, file, media_start) -- satu video, dipecah ikut potongan asal (media_start = start)
-    (0.0, 7.01, "src", 0.0),      # HOOK + EDU1: dumbbell
-    (7.01, 13.01, "src", 7.01),   # EDU1 -> EDU2 otot: luar, tali resistance
+    (0.0, 7.01, "src", 0.0),      # Scene 1: hook + kalori
+    (7.01, 13.01, "src", 7.01),   # Scene 2: otot + tips
     (13.01, 21.17, "src", 13.01), # USP berat: atas penimbang 5.9kg
     (21.17, 23.87, "src", 21.17), # USP counter
     (23.87, 26.17, "src", 23.87), # USP counter
     (26.17, 32.13, "src", 26.17), # USP jimat ruang: depan TV
-    (32.13, 33.97, "src", 32.13), # TIPS: unboxing
-    (33.97, TOTAL, "src", 33.97), # TIPS: unboxing
+    (32.13, 33.97, "src", 32.13), # Scene 7: penutup
+    (33.97, TOTAL, "src", 33.97), # Scene 8: penutup
 ]
 MUTED = set()''', src, flags=re.S); assert n == 1
 sfx = ['(0.10, "impact", 0.45)', '(0.70, "impact", 0.55)', '(0.85, "whoosh", 0.3)']
 for s0 in (e1, e2, kd, c, sp, tp):
     sfx += [f'({s0:.2f}, "whoosh", 0.35)', f'({s0+0.05:.2f}, "pop", 0.4)']
-sfx += [f'({e1+0.6+j*0.55:.2f}, "pop", 0.3)' for j in range(6)] + [f'({e1+4.2:.2f}, "impact", 0.45)', f'({e1+4.3:.2f}, "ding", 0.3)']
-sfx += [f'({e2+0.7:.2f}, "riser", 0.25)'] + [f'({e2+1.2+j*0.5:.2f}, "pop", 0.3)' for j in range(5)]
-sfx += [f'({kd+0.7:.2f}, "impact", 0.45)', f'({kd+1.7:.2f}, "swoosh", 0.3)', f'({kd+1.95:.2f}, "ding", 0.3)', f'({c+0.35:.2f}, "ding", 0.3)'] + [f'({c+1.2+j*0.4:.2f}, "pop", 0.35)' for j in range(3)]
+sfx += [f'({e1+0.6+j*0.4:.2f}, "pop", 0.3)' for j in range(6)] + [f'({e1+3.4:.2f}, "impact", 0.45)', f'({e1+3.5:.2f}, "ding", 0.3)']
+sfx += [f'({e2+0.7:.2f}, "riser", 0.25)'] + [f'({e2+0.9+j*0.25:.2f}, "pop", 0.3)' for j in range(5)]
+sfx += [f'({kd+0.7:.2f}, "impact", 0.45)', f'({kd+3.3:.2f}, "swoosh", 0.3)', f'({kd+3.55:.2f}, "ding", 0.3)', f'({c+0.35:.2f}, "ding", 0.3)'] + [f'({c+1.2+j*0.4:.2f}, "pop", 0.35)' for j in range(3)]
 sfx += [f'({sp+0.7:.2f}, "swoosh", 0.3)', f'({sp+1.4:.2f}, "pop", 0.4)', f'({sp+1.8:.2f}, "ding", 0.3)', f'({sp+2.3:.2f}, "pop", 0.35)', f'({sp+2.8:.2f}, "pop", 0.35)']
-sfx += [f'({tp+0.2:.2f}, "impact", 0.45)'] + [f'({tp+0.7+j*0.12:.2f}, "tick", 0.5)' for j in range(7)] + [f'({tp+1.5:.2f}, "impact", 0.55)', f'({tp+1.7:.2f}, "ding", 0.3)']
+sfx += [f'({e2+2.45:.2f}, "pop", 0.4)', f'({e2+2.65:.2f}, "impact", 0.45)', f'({e2+3.2:.2f}, "ding", 0.3)']
+sfx += [f'({tp+0.15:.2f}, "impact", 0.45)', f'({tp+0.75:.2f}, "impact", 0.55)', f'({tp+0.95:.2f}, "ding", 0.3)']
 src, n = re.subn(r'SFX = \[\n.*?\n\]', 'SFX = [\n    ' + ', '.join(sfx) + ',\n]', src, flags=re.S); assert n == 1
 open(OUTDIR + '/build39.py', 'w').write(src)
 print('ok', len(sfx), 'sfx')
