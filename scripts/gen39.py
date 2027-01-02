@@ -144,9 +144,9 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
 
       <!-- PENUTUP: gaya tulisan sama dengan hook -->
       <div id="cta" class="g clip" {D(tp, end)} data-track-index="10" style="top:380px">
-        <span class="hk y" id="ct0" style="font-size:120px;color:#ffe81a">CHECKOUT SEKARANG!</span>
-        <span class="hk" id="ct1" style="margin-top:22px">SAMPAI <span class="y">STEPPER</span></span>
-        <span class="hk" id="ct2">BOLEH TERUS <span class="y">WORKOUT!</span></span>
+        <span class="hk y" id="ct0" style="font-size:94px;color:#ffe81a">CHECKOUT SEKARANG!</span>
+        <span class="hk" id="ct1" style="font-size:82px;margin-top:18px">SAMPAI <span class="y">STEPPER</span></span>
+        <span class="hk" id="ct2" style="font-size:82px">BOLEH TERUS <span class="y">WORKOUT!</span></span>
       </div>
 '''
 rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.65:.2f});
