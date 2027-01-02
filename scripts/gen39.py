@@ -33,6 +33,14 @@ head += '''      .tipbadge { display: inline-block; font-family: var(--font-ui);
       .day .dn { font-family: var(--font-ui); font-weight: 900; font-size: 24px; letter-spacing: 0.06em; color: #9aa; }
       .day .bx { width: 92px; height: 92px; margin: 8px auto 0; border-radius: 20px; background: #222; border: 5px solid #000; position: relative; }
       .day .bx svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      /* latar hitam infografik 30% (permintaan pengguna); tulisan diberi garis hitam supaya kekal jelas */
+      .panel { background: rgba(10,10,12,0.3); }
+      .krow { border-bottom-color: rgba(255,255,255,0.35); }
+      .krow .kg, .krow .v { -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+      .krow .v small { -webkit-text-stroke: 5px #000; paint-order: stroke fill; }
+      .khead { color: #fff; border-bottom-color: rgba(255,255,255,0.5); }
+      .khead span, .panel .note, .panel .figlab { color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; }
+      #space text { stroke: #000; stroke-width: 8px; paint-order: stroke fill; }
       #space { width: 100%; height: auto; display: block; }
       .streak { display: inline-block; margin-top: 18px; font-family: var(--font-ui); font-weight: 900; font-size: 30px; color: #000; background: var(--lime);
                 padding: 8px 22px; border-radius: 999px; border: 4px solid #000; box-shadow: 0 7px 0 #000; }
@@ -60,13 +68,13 @@ ctr = timed(block(t16, 'ctr'), c + 0.05, sp - c - 0.05).replace('MULTIFUNCTION<b
 assert 'DIGITAL<br>COUNTER' in ctr
 # ---------- infografik 3: ruang treadmill vs stepper (ilustrasi pandangan atas, tanpa ukuran)
 SPACE = '''<svg id="space" viewBox="0 0 860 360">
-  <rect x="10" y="10" width="840" height="340" rx="22" fill="#1b1b20" stroke="#555" stroke-width="4" stroke-dasharray="14 10"/>
+  <rect x="10" y="10" width="840" height="340" rx="22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>
   <g id="tmill"><rect x="60" y="62" width="400" height="190" rx="18" fill="#55555e" stroke="#000" stroke-width="7"/><rect x="128" y="86" width="312" height="142" rx="8" fill="#26262b" stroke="#000" stroke-width="5"/>
     <path d="M180 86 V228 M232 86 V228 M284 86 V228 M336 86 V228 M388 86 V228" stroke="#3d3d44" stroke-width="5"/><rect x="74" y="92" width="36" height="130" rx="8" fill="#9aa" stroke="#000" stroke-width="5"/></g>
   <g id="stp"><rect x="612" y="116" width="128" height="18" rx="7" fill="#ff3b30" stroke="#000" stroke-width="5"/><rect x="612" y="196" width="128" height="18" rx="7" fill="#ff3b30" stroke="#000" stroke-width="5"/>
     <rect x="656" y="120" width="40" height="90" rx="8" fill="#111" stroke="#000" stroke-width="5"/><rect x="606" y="98" width="52" height="134" rx="12" fill="#2b2b31" stroke="#ff3b30" stroke-width="7"/><rect x="694" y="98" width="52" height="134" rx="12" fill="#2b2b31" stroke="#ff3b30" stroke-width="7"/></g>
   <rect id="stpbox" x="580" y="74" width="192" height="182" rx="18" fill="none" stroke="#c6ff00" stroke-width="8"/>
-  <text x="260" y="312" text-anchor="middle" font-family="Anton" font-size="42" fill="#9aa">TREADMILL</text><text x="676" y="312" text-anchor="middle" font-family="Anton" font-size="42" fill="#c6ff00">V-STEPPER</text>
+  <text x="260" y="312" text-anchor="middle" font-family="Anton" font-size="42" fill="#fff">TREADMILL</text><text x="676" y="312" text-anchor="middle" font-family="Anton" font-size="42" fill="#c6ff00">V-STEPPER</text>
 </svg>'''
 D = lambda a, b, off=0.05: f'data-start="{a+off:.2f}" data-duration="{b-a-off:.2f}"'
 
