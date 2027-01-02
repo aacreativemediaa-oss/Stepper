@@ -2,24 +2,24 @@
 import re, sys
 
 TEMPLATE, OUT = sys.argv[1], sys.argv[2]
-TOTAL = 35.9
+TOTAL = 42.3
 FOOTAGE_VOL = 0.3
 SFX_GAIN = 0.15
 
 CUTS = [  # (start, end, file, media_start) -- satu video, dipecah ikut potongan asal (media_start = start)
-    (0.0, 7.01, "src", 0.0),      # Scene 1: hook + kalori
-    (7.01, 13.01, "src", 7.01),   # Scene 2: otot + tips
-    (13.01, 21.17, "src", 13.01), # USP berat: atas penimbang 5.9kg
-    (21.17, 23.87, "src", 21.17), # USP counter
-    (23.87, 26.17, "src", 23.87), # USP counter
-    (26.17, 32.13, "src", 26.17), # USP jimat ruang: depan TV
-    (32.13, 33.97, "src", 32.13), # Scene 7: penutup
-    (33.97, TOTAL, "src", 33.97), # Scene 8: penutup
+    (0.0, 10.03, "src", 0.0),  # Scene 1: hook + kalori
+    (10.03, 18.06, "src", 10.03),  # Scene 2: otot + tips
+    (18.06, 26.23, "src", 18.06),  # Scene 3: berat 5.9kg
+    (26.23, 28.93, "src", 26.23),  # Scene 4: counter
+    (28.93, 31.22, "src", 28.93),  # Scene 5: counter
+    (31.22, 37.19, "src", 31.22),  # Scene 6: jimat ruang
+    (37.19, 40.35, "src", 37.19),  # Scene 7: checkout
+    (40.35, TOTAL, "src", 40.35),  # Scene 8: checkout
 ]
 MUTED = set()
 
 SFX = [
-    (0.10, "impact", 0.45), (0.70, "impact", 0.55), (0.85, "whoosh", 0.3), (1.70, "whoosh", 0.35), (1.75, "pop", 0.4), (7.01, "whoosh", 0.35), (7.06, "pop", 0.4), (13.01, "whoosh", 0.35), (13.06, "pop", 0.4), (21.17, "whoosh", 0.35), (21.22, "pop", 0.4), (26.17, "whoosh", 0.35), (26.22, "pop", 0.4), (32.13, "whoosh", 0.35), (32.18, "pop", 0.4), (2.30, "pop", 0.3), (2.70, "pop", 0.3), (3.10, "pop", 0.3), (3.50, "pop", 0.3), (3.90, "pop", 0.3), (4.30, "pop", 0.3), (5.10, "impact", 0.45), (5.20, "ding", 0.3), (7.71, "riser", 0.25), (7.91, "pop", 0.3), (8.16, "pop", 0.3), (8.41, "pop", 0.3), (8.66, "pop", 0.3), (8.91, "pop", 0.3), (13.71, "impact", 0.45), (16.31, "swoosh", 0.3), (16.56, "ding", 0.3), (21.52, "ding", 0.3), (22.37, "pop", 0.35), (22.77, "pop", 0.35), (23.17, "pop", 0.35), (26.87, "swoosh", 0.3), (27.57, "pop", 0.4), (27.97, "ding", 0.3), (28.47, "pop", 0.35), (28.97, "pop", 0.35), (9.46, "pop", 0.4), (9.66, "impact", 0.45), (10.21, "ding", 0.3), (32.28, "impact", 0.45), (32.88, "impact", 0.55), (33.08, "ding", 0.3),
+    (0.10, "impact", 0.45), (0.70, "impact", 0.55), (0.85, "whoosh", 0.3), (2.40, "whoosh", 0.35), (2.45, "pop", 0.4), (10.03, "whoosh", 0.35), (10.08, "pop", 0.4), (18.06, "whoosh", 0.35), (18.11, "pop", 0.4), (26.23, "whoosh", 0.35), (26.28, "pop", 0.4), (31.22, "whoosh", 0.35), (31.27, "pop", 0.4), (37.19, "whoosh", 0.35), (37.24, "pop", 0.4), (3.00, "pop", 0.3), (3.65, "pop", 0.3), (4.30, "pop", 0.3), (4.95, "pop", 0.3), (5.60, "pop", 0.3), (6.25, "pop", 0.3), (7.30, "impact", 0.45), (7.40, "ding", 0.3), (10.73, "riser", 0.25), (11.03, "pop", 0.3), (11.43, "pop", 0.3), (11.83, "pop", 0.3), (12.23, "pop", 0.3), (12.63, "pop", 0.3), (18.76, "impact", 0.45), (21.36, "swoosh", 0.3), (21.61, "ding", 0.3), (26.58, "ding", 0.3), (27.43, "pop", 0.35), (27.83, "pop", 0.35), (28.23, "pop", 0.35), (31.92, "swoosh", 0.3), (32.62, "pop", 0.4), (33.02, "ding", 0.3), (33.52, "pop", 0.35), (34.02, "pop", 0.35), (13.38, "pop", 0.4), (13.58, "impact", 0.45), (14.23, "ding", 0.3), (37.34, "impact", 0.55), (37.59, "cash", 0.35), (38.29, "impact", 0.45), (38.79, "impact", 0.45), (38.99, "ding", 0.3),
 ]
 DUR = {"impact": .9, "whoosh": .45, "swoosh": .35, "pop": .12, "ding": 1.2, "tick": .03,
        "riser": 1.2, "cash": 1.0, "zap": .35}

@@ -1,6 +1,6 @@
 """Task 39 (Format B, satu video tanpa VO): Hook "Berapa kalori terbakar buat V-Stepper?"; Edu kalori 10 minit ikut berat, otot;
 tips konsisten;
-USP berat tak sampai 6kg, digital counter, jimat ruang; penutup "sampai stepper, boleh terus workout". Overlay ikut scene (permintaan pengguna). Derived from gen38."""
+USP berat tak sampai 6kg, digital counter, jimat ruang; penutup "checkout sekarang, sampai stepper boleh terus workout". Overlay ikut scene (permintaan pengguna). Derived from gen38."""
 import os, re
 S = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.environ.get('OUTDIR', S)
@@ -53,9 +53,9 @@ head += '''      .tipbadge { display: inline-block; font-family: var(--font-ui);
       #cta .card .b span { color: #ffe81a; }
 '''
 
-# babak asal: 0-7.01 dumbbell | 7.01-13.01 luar, tali | 13.01-21.17 atas penimbang (5.9kg) | 21.17-26.17 counter
-# | 26.17-32.13 depan TV | 32.13-35.93 unboxing
-T = dict(e1=1.7, e2=7.01, wt=13.01, ctr=21.17, sp=26.17, tip=32.13, end=35.90)
+# video versi panjang (42.3s): 0-10.03 dumbbell | 10.03-18.06 luar, tali | 18.06-26.23 atas penimbang (5.9kg) | 26.23-31.22 counter
+# | 31.22-37.19 depan TV | 37.19-42.3 unboxing
+T = dict(e1=2.4, e2=10.03, wt=18.06, ctr=26.23, sp=31.22, tip=37.19, end=42.30)
 
 # ---------- infografik 1: jadual kalori 10 minit (jadual rujukan pengguna 10 minit)
 KG = [60, 70, 80, 90, 100, 110]
@@ -93,7 +93,7 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
         {rows}
         <div class="note" id="e1n">*Anggaran. Bergantung pada kelajuan &amp; intensiti langkah.</div>
       </div>
-      <div id="e1c" class="g clip" {D(e1, e2, 3.3)} data-track-index="12" style="top:1085px">
+      <div id="e1c" class="g clip" {D(e1, e2, 4.8)} data-track-index="12" style="top:1085px">
         <span class="blk pink" id="e1x" style="font-size:47px">LAGI BERAT BADAN, LAGI BANYAK KALORI!</span>
       </div>
 
@@ -112,7 +112,7 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
       </div>
 
       <!-- TIPS: di bawah infografik otot -->
-      <div id="tip" class="g clip" {D(e2, kd, 2.4)} data-track-index="12" style="top:1130px">
+      <div id="tip" class="g clip" {D(e2, kd, 3.3)} data-track-index="12" style="top:1130px">
         <span class="tipbadge" id="tb">TIPS</span>
         <span class="hk" id="tt" style="font-size:96px;margin-top:14px">KONSISTEN <span class="y">SETIAP HARI</span></span>
         <span class="hk" id="tb2" style="font-size:62px;margin-top:8px">SEBELUM <span class="y">RAYA</span> NAMPAK PERUBAHAN <span class="y">KETARA!</span></span>
@@ -144,12 +144,13 @@ html = f'''      <!-- HOOK: gaya rujukan pengguna, 2 baris -->
 
       <!-- PENUTUP: gaya tulisan sama dengan hook -->
       <div id="cta" class="g clip" {D(tp, end)} data-track-index="10" style="top:380px">
-        <span class="hk" id="ct1">SAMPAI <span class="y">STEPPER</span></span>
+        <span class="hk y" id="ct0" style="font-size:120px;color:#ffe81a">CHECKOUT SEKARANG!</span>
+        <span class="hk" id="ct1" style="margin-top:22px">SAMPAI <span class="y">STEPPER</span></span>
         <span class="hk" id="ct2">BOLEH TERUS <span class="y">WORKOUT!</span></span>
       </div>
 '''
-rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.4:.2f});
-      tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.75+i*0.4:.2f});''' for i in range(6))
+rjs = '\n'.join(f'''      tl.fromTo("#r{i}", {{ x: -900, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {e1+0.6+i*0.65:.2f});
+      tl.fromTo("#b{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: "power2.out" }}, {e1+0.75+i*0.65:.2f});''' for i in range(6))
 js = f'''      // infografik 80%
       tl.set(["#e1", "#e2", "#spc"], {{ scale: 0.8, transformOrigin: "50% 0%" }}, 0);
       // hook
@@ -165,23 +166,23 @@ js = f'''      // infografik 80%
       tl.fromTo("#e1h", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {e1+0.05:.2f});
       tl.fromTo("#e1", {{ y: 400, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {e1+0.2:.2f});
 {rjs}
-      tl.to("#r5", {{ scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {e1+3.2:.2f});
+      tl.to("#r5", {{ scale: 1.04, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {e1+4.5:.2f});
       tl.fromTo("#e1n", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {e1+0.8:.2f});
-      tl.fromTo("#e1x", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {e1+3.4:.2f});
-      tl.to("#root", {{ keyframes: {{ x: [0, 12, -10, 6, 0] }}, duration: 0.22 }}, {e1+3.5:.2f});
+      tl.fromTo("#e1x", {{ scale: 0, rotation: 15 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)" }}, {e1+4.9:.2f});
+      tl.to("#root", {{ keyframes: {{ x: [0, 12, -10, 6, 0] }}, duration: 0.22 }}, {e1+5.0:.2f});
 
       // edu 2 otot
       tl.fromTo("#e2h", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {e2+0.05:.2f});
       tl.fromTo("#e2", {{ y: 400, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {e2+0.2:.2f});
       tl.fromTo(["#m1 > *", "#m2 > *"], {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, stagger: 0.12 }}, {e2+0.7:.2f});
       tl.to(["#m1", "#m2"], {{ opacity: 0.55, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }}, {e2+2.0:.2f});
-      tl.fromTo(["#mp1", "#mp2", "#mp3", "#mp4", "#mp5"], {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.25 }}, {e2+0.9:.2f});
+      tl.fromTo(["#mp1", "#mp2", "#mp3", "#mp4", "#mp5"], {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.4 }}, {e2+1.0:.2f});
       tl.fromTo("#e2n", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {e2+0.8:.2f});
 
       // tips
-      tl.fromTo("#tb", {{ scale: 0, rotation: -15 }}, {{ scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }}, {e2+2.45:.2f});
-      tl.fromTo("#tt", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {e2+2.65:.2f});
-      tl.fromTo("#tb2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {e2+3.2:.2f});
+      tl.fromTo("#tb", {{ scale: 0, rotation: -15 }}, {{ scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }}, {e2+3.35:.2f});
+      tl.fromTo("#tt", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {e2+3.55:.2f});
+      tl.fromTo("#tb2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {e2+4.2:.2f});
 
       // USP berat
       tl.fromTo("#wc", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.25 }}, {kd+0.1:.2f});
@@ -207,9 +208,10 @@ js = f'''      // infografik 80%
       tl.fromTo("#spn", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {sp+1.0:.2f});
 
       // penutup
-      tl.fromTo("#ct1", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+0.15:.2f});
-      tl.fromTo("#ct2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+0.75:.2f});
-      tl.to("#ct2", {{ scale: 1.05, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }}, {tp+1.2:.2f});
+      tl.fromTo("#ct0", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+0.15:.2f});
+      tl.to("#ct0", {{ scale: 1.05, duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut" }}, {tp+0.6:.2f});
+      tl.fromTo("#ct1", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+1.1:.2f});
+      tl.fromTo("#ct2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }}, {tp+1.6:.2f});
 '''
 body = f'''    </style>
   </head>
@@ -249,25 +251,25 @@ open(OUTDIR + '/template39.html', 'w').write(t)
 src = open(S + '/build34.py').read()
 src = src.replace('TOTAL = 40.5', f'TOTAL = {end}').replace('Task 34: text-driven', 'Task 39: text-driven (satu video sumber, potongan asal)')
 src, n = re.subn(r'CUTS = \[.*?\nMUTED = \{"f5"\}', '''CUTS = [  # (start, end, file, media_start) -- satu video, dipecah ikut potongan asal (media_start = start)
-    (0.0, 7.01, "src", 0.0),      # Scene 1: hook + kalori
-    (7.01, 13.01, "src", 7.01),   # Scene 2: otot + tips
-    (13.01, 21.17, "src", 13.01), # USP berat: atas penimbang 5.9kg
-    (21.17, 23.87, "src", 21.17), # USP counter
-    (23.87, 26.17, "src", 23.87), # USP counter
-    (26.17, 32.13, "src", 26.17), # USP jimat ruang: depan TV
-    (32.13, 33.97, "src", 32.13), # Scene 7: penutup
-    (33.97, TOTAL, "src", 33.97), # Scene 8: penutup
+    (0.0, 10.03, "src", 0.0),  # Scene 1: hook + kalori
+    (10.03, 18.06, "src", 10.03),  # Scene 2: otot + tips
+    (18.06, 26.23, "src", 18.06),  # Scene 3: berat 5.9kg
+    (26.23, 28.93, "src", 26.23),  # Scene 4: counter
+    (28.93, 31.22, "src", 28.93),  # Scene 5: counter
+    (31.22, 37.19, "src", 31.22),  # Scene 6: jimat ruang
+    (37.19, 40.35, "src", 37.19),  # Scene 7: checkout
+    (40.35, TOTAL, "src", 40.35),  # Scene 8: checkout
 ]
 MUTED = set()''', src, flags=re.S); assert n == 1
 sfx = ['(0.10, "impact", 0.45)', '(0.70, "impact", 0.55)', '(0.85, "whoosh", 0.3)']
 for s0 in (e1, e2, kd, c, sp, tp):
     sfx += [f'({s0:.2f}, "whoosh", 0.35)', f'({s0+0.05:.2f}, "pop", 0.4)']
-sfx += [f'({e1+0.6+j*0.4:.2f}, "pop", 0.3)' for j in range(6)] + [f'({e1+3.4:.2f}, "impact", 0.45)', f'({e1+3.5:.2f}, "ding", 0.3)']
-sfx += [f'({e2+0.7:.2f}, "riser", 0.25)'] + [f'({e2+0.9+j*0.25:.2f}, "pop", 0.3)' for j in range(5)]
+sfx += [f'({e1+0.6+j*0.65:.2f}, "pop", 0.3)' for j in range(6)] + [f'({e1+4.9:.2f}, "impact", 0.45)', f'({e1+5.0:.2f}, "ding", 0.3)']
+sfx += [f'({e2+0.7:.2f}, "riser", 0.25)'] + [f'({e2+1.0+j*0.4:.2f}, "pop", 0.3)' for j in range(5)]
 sfx += [f'({kd+0.7:.2f}, "impact", 0.45)', f'({kd+3.3:.2f}, "swoosh", 0.3)', f'({kd+3.55:.2f}, "ding", 0.3)', f'({c+0.35:.2f}, "ding", 0.3)'] + [f'({c+1.2+j*0.4:.2f}, "pop", 0.35)' for j in range(3)]
 sfx += [f'({sp+0.7:.2f}, "swoosh", 0.3)', f'({sp+1.4:.2f}, "pop", 0.4)', f'({sp+1.8:.2f}, "ding", 0.3)', f'({sp+2.3:.2f}, "pop", 0.35)', f'({sp+2.8:.2f}, "pop", 0.35)']
-sfx += [f'({e2+2.45:.2f}, "pop", 0.4)', f'({e2+2.65:.2f}, "impact", 0.45)', f'({e2+3.2:.2f}, "ding", 0.3)']
-sfx += [f'({tp+0.15:.2f}, "impact", 0.45)', f'({tp+0.75:.2f}, "impact", 0.55)', f'({tp+0.95:.2f}, "ding", 0.3)']
+sfx += [f'({e2+3.35:.2f}, "pop", 0.4)', f'({e2+3.55:.2f}, "impact", 0.45)', f'({e2+4.2:.2f}, "ding", 0.3)']
+sfx += [f'({tp+0.15:.2f}, "impact", 0.55)', f'({tp+0.4:.2f}, "cash", 0.35)', f'({tp+1.1:.2f}, "impact", 0.45)', f'({tp+1.6:.2f}, "impact", 0.45)', f'({tp+1.8:.2f}, "ding", 0.3)']
 src, n = re.subn(r'SFX = \[\n.*?\n\]', 'SFX = [\n    ' + ', '.join(sfx) + ',\n]', src, flags=re.S); assert n == 1
 open(OUTDIR + '/build39.py', 'w').write(src)
 print('ok', len(sfx), 'sfx')
